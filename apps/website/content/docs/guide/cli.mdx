@@ -252,7 +252,7 @@ A section llms.txt is the index page's Markdown without its frontmatter block, s
 
 ### Config file
 
-Set [`cloud`](/docs/guide/cloud) on [`initQino`](/docs/api/init-qino), and `build` also writes `qino/_generated/config.json`: a description of your project that the cloud UI reads without running your code. It lists the config, with `siteUrl` when it's set, the cloud config, every primitive keyed by its `directory` (collections, trees) or `file` (items), its body format, its schema as [JSON Schema](https://json-schema.org/draft/2020-12), its relations, its [media](/docs/concepts/media), and its cloud config:
+Set [`cloud`](/docs/guide/cloud) on [`initQino`](/docs/api/init-qino), and `build` also writes `qino/_generated/config.json`: a description of your project that the cloud UI reads without running your code. It lists the config (with `siteUrl` when it's set), the cloud config, every primitive keyed by its `directory` (collections, trees) or `file` (items), its body format, its schema as [JSON Schema](https://json-schema.org/draft/2020-12), its relations, its [media](/docs/concepts/media), and its cloud config:
 
 ```json title="qino/_generated/config.json"
 {
