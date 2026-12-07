@@ -114,15 +114,10 @@ describe("createConfigFile", () => {
     const json = JSON.parse(
       createConfigFile({ context: qino[QinoConfigMarker] }),
     );
-    expect(json.config).toEqual({
-      contentFolder: "content",
-      mediaFolder: "public",
-      siteUrl: "https://example.com",
-    });
-    expect(Object.keys(json.config)).toEqual([
-      "contentFolder",
-      "mediaFolder",
-      "siteUrl",
+    expect(Object.entries(json.config)).toEqual([
+      ["contentFolder", "content"],
+      ["mediaFolder", "public"],
+      ["siteUrl", "https://example.com"],
     ]);
   });
 
