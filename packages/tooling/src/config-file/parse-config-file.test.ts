@@ -112,6 +112,20 @@ describe("parseConfigFile", () => {
     expect(parsed?.media.markdown?.[0]?.customFormat).toBe(true);
   });
 
+  test("keeps the site URL", () => {
+    const json = setup();
+    Object.assign(json.config, { siteUrl: "https://example.com" });
+
+    expect(parseConfigFile(json).config.siteUrl).toBe("https://example.com");
+  });
+
+  test("rejects a site URL that isn't http(s)", () => {
+    const json = setup();
+    Object.assign(json.config, { siteUrl: "javascript:alert(1)" });
+
+    expect(() => parseConfigFile(json)).toThrow(ZodError);
+  });
+
   test("rejects review turned on without its settings", () => {
     const json = setup();
     json.cloud.publish.reviewBeforePublish = true as never;

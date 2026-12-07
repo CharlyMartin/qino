@@ -37,6 +37,7 @@ export function createConfigFile({
     config: {
       contentFolder: toPortablePath(context.contentFolder, cwd),
       mediaFolder: toPortablePath(context.mediaFolder, cwd),
+      ...(context.siteUrl && { siteUrl: context.siteUrl }),
     },
     cloud: serializeCloudConfig(cloud),
     collections: serializePrimitives(collections),

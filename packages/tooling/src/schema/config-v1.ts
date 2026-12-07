@@ -15,6 +15,7 @@ export const configV1Schema = z.object({
   config: z.object({
     contentFolder: z.string(),
     mediaFolder: z.string(),
+    siteUrl: z.httpUrl().optional(),
   }),
   cloud: cloudConfigSchema,
   collections: z.record(z.string(), collectionSchema),
