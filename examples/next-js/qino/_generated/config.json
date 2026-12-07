@@ -2,7 +2,8 @@
   "version": 1,
   "config": {
     "contentFolder": "src/content",
-    "mediaFolder": "public"
+    "mediaFolder": "public",
+    "siteUrl": "https://example.com"
   },
   "cloud": {
     "publish": {

@@ -112,6 +112,33 @@ describe("parseConfigFile", () => {
     expect(parsed?.media.markdown?.[0]?.customFormat).toBe(true);
   });
 
+  test("keeps the site URL", () => {
+    const json = setup();
+    Object.assign(json.config, { siteUrl: "https://example.com" });
+
+    expect(parseConfigFile(json).config.siteUrl).toBe("https://example.com");
+  });
+
+  test("keeps a localhost site URL, which initQino accepts", () => {
+    const json = setup();
+    Object.assign(json.config, { siteUrl: "http://localhost:3000" });
+
+    expect(parseConfigFile(json).config.siteUrl).toBe("http://localhost:3000");
+  });
+
+  test.each([
+    ["isn't a URL", "not a url"],
+    ["is empty", ""],
+    ["isn't http(s)", "javascript:alert(1)"],
+    ["has a path", "https://example.com/blog"],
+    ["has credentials", "https://qino.works@evil.example"],
+  ])("rejects a site URL that %s", (_, siteUrl) => {
+    const json = setup();
+    Object.assign(json.config, { siteUrl });
+
+    expect(() => parseConfigFile(json)).toThrow(ZodError);
+  });
+
   test("rejects review turned on without its settings", () => {
     const json = setup();
     json.cloud.publish.reviewBeforePublish = true as never;

@@ -2,6 +2,12 @@
 
 qino is a flat-file Markdown CMS. It reads a content folder and hands typed entries to a consumer website, which owns rendering and routing.
 
+## Site
+
+**Site URL**:
+The origin the consumer's website is served at in production. qino builds every absolute link on it, and the cloud UI shows it as the site's address.
+_Avoid_: Base URL, domain, origin (alone), `metadataBase`
+
 ## Agent-ready content
 
 **Entry page**:

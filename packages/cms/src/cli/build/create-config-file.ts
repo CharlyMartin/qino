@@ -19,6 +19,8 @@ export type CreateConfigFileParams = {
  * Serializes `config.json`, the project description read by the qino cloud
  * UI: config, cloud config, primitives, JSON Schemas, and relations.
  * Deterministic (sorted, pretty-printed) so it diffs cleanly once committed.
+ * `@qino/tooling`'s `configFileSchema` parses this file, as the cloud UI
+ * does: a new key needs a field there too.
  */
 export function createConfigFile({
   context,
@@ -37,6 +39,7 @@ export function createConfigFile({
     config: {
       contentFolder: toPortablePath(context.contentFolder, cwd),
       mediaFolder: toPortablePath(context.mediaFolder, cwd),
+      ...(context.siteUrl && { siteUrl: context.siteUrl }),
     },
     cloud: serializeCloudConfig(cloud),
     collections: serializePrimitives(collections),

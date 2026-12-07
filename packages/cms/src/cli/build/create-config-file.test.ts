@@ -103,6 +103,24 @@ describe("createConfigFile", () => {
     });
   });
 
+  test("writes the site URL as its origin, after the folders", () => {
+    const qino = initQino({
+      contentFolder: "content",
+      mediaFolder: "public",
+      siteUrl: "https://example.com/",
+      cloud,
+    });
+
+    const json = JSON.parse(
+      createConfigFile({ context: qino[QinoConfigMarker] }),
+    );
+    expect(Object.entries(json.config)).toEqual([
+      ["contentFolder", "content"],
+      ["mediaFolder", "public"],
+      ["siteUrl", "https://example.com"],
+    ]);
+  });
+
   test("requires cloud in initQino", () => {
     const qino = initQino({ contentFolder: "content", mediaFolder: "public" });
 
@@ -121,6 +139,7 @@ describe("createConfigFile", () => {
     const qino = initQino({
       contentFolder: "content",
       mediaFolder: "public",
+      siteUrl: "https://example.com",
       cloud: {
         publish: {
           mode: "commit_to_default_branch",
@@ -162,9 +181,18 @@ describe("createConfigFile", () => {
       },
     });
 
+    // A dev server's site URL, which initQino accepts, must parse too.
+    const local = initQino({
+      contentFolder: "content",
+      mediaFolder: "public",
+      siteUrl: "http://localhost:3000",
+      cloud,
+    });
+
     for (const params of [
       setup(),
       { context: qino[QinoConfigMarker], collections: [authors, posts] },
+      { context: local[QinoConfigMarker] },
     ]) {
       const json = JSON.parse(createConfigFile(params));
       expect(configV1Schema.parse(json)).toEqual(json);

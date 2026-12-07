@@ -15,6 +15,16 @@ export const configV1Schema = z.object({
   config: z.object({
     contentFolder: z.string(),
     mediaFolder: z.string(),
+    // The origin `initQino` normalizes, as `qino build` writes it: no path,
+    // query, hash or credentials.
+    siteUrl: z
+      .url({ protocol: /^https?$/ })
+      // Zod runs refinements even after the URL check fails: guard the parse.
+      .refine(
+        (url) => URL.canParse(url) && new URL(url).origin == url,
+        "Must be an origin.",
+      )
+      .optional(),
   }),
   cloud: cloudConfigSchema,
   collections: z.record(z.string(), collectionSchema),
