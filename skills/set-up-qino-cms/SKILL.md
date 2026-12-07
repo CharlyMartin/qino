@@ -191,7 +191,7 @@ If the app serves public pages, offer to serve them to AI agents as Markdown and
    });
    ```
 
-   `siteUrl` is the production origin that the site's canonical URLs use. Take it from the project (Next's `metadataBase`, a site constant, the sitemap config). Where those only hold `localhost`, such as an env var's default, try the repo's homepage (`gh repo view --json homepageUrl`) or the domains of the site's project on its host, such as Vercel, then ask the user. Agents and scanners follow every link built on it, so it's never `localhost`, even though the Next.js example uses that. Next resolves a relative `<link rel="alternate">`, such as the homepage's `/index.md`, against `metadataBase` when the project sets one, while `getMarkdownUrl` returns absolute URLs on `siteUrl`: a `metadataBase` that's set must be the production origin too.
+   `siteUrl` is the production origin that the site's canonical URLs use. Take it from the project (Next's `metadataBase`, a site constant, the sitemap config). Where those only hold `localhost`, such as an env var's default, try the repo's homepage (`gh repo view --json homepageUrl`) or the domains of the site's project on its host, such as Vercel, then ask the user. Agents and scanners follow every link built on it, so it's never `localhost`. Next resolves a relative `<link rel="alternate">`, such as the homepage's `/index.md`, against `metadataBase` when the project sets one, while `getMarkdownUrl` returns absolute URLs on `siteUrl`: a `metadataBase` that's set must be the production origin too.
 
    Keep `sections` unless a collection's or tree's index page is `/`, or two of them share one: with `sections`, either fails the build.
 
