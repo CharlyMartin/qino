@@ -181,9 +181,18 @@ describe("createConfigFile", () => {
       },
     });
 
+    // A dev server's site URL, which initQino accepts, must parse too.
+    const local = initQino({
+      contentFolder: "content",
+      mediaFolder: "public",
+      siteUrl: "http://localhost:3000",
+      cloud,
+    });
+
     for (const params of [
       setup(),
       { context: qino[QinoConfigMarker], collections: [authors, posts] },
+      { context: local[QinoConfigMarker] },
     ]) {
       const json = JSON.parse(createConfigFile(params));
       expect(configV1Schema.parse(json)).toEqual(json);
