@@ -126,9 +126,15 @@ describe("parseConfigFile", () => {
     expect(parseConfigFile(json).config.siteUrl).toBe("http://localhost:3000");
   });
 
-  test("rejects a site URL that isn't http(s)", () => {
+  test.each([
+    ["isn't a URL", "not a url"],
+    ["is empty", ""],
+    ["isn't http(s)", "javascript:alert(1)"],
+    ["has a path", "https://example.com/blog"],
+    ["has credentials", "https://qino.works@evil.example"],
+  ])("rejects a site URL that %s", (_, siteUrl) => {
     const json = setup();
-    Object.assign(json.config, { siteUrl: "javascript:alert(1)" });
+    Object.assign(json.config, { siteUrl });
 
     expect(() => parseConfigFile(json)).toThrow(ZodError);
   });
