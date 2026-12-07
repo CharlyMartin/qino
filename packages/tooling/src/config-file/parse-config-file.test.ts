@@ -119,6 +119,13 @@ describe("parseConfigFile", () => {
     expect(parseConfigFile(json).config.siteUrl).toBe("https://example.com");
   });
 
+  test("keeps a localhost site URL, which initQino accepts", () => {
+    const json = setup();
+    Object.assign(json.config, { siteUrl: "http://localhost:3000" });
+
+    expect(parseConfigFile(json).config.siteUrl).toBe("http://localhost:3000");
+  });
+
   test("rejects a site URL that isn't http(s)", () => {
     const json = setup();
     Object.assign(json.config, { siteUrl: "javascript:alert(1)" });
