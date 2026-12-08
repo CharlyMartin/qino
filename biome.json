@@ -130,8 +130,8 @@
                   }
                 ],
                 "paths": {
-                  "remark-mdx": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` heading ids: MDX fails on them otherwise.",
-                  "micromark-extension-mdxjs": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` heading ids: MDX fails on them otherwise."
+                  "remark-mdx": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` custom ids: MDX fails on them otherwise.",
+                  "micromark-extension-mdxjs": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` custom ids: MDX fails on them otherwise."
                 }
               }
             }
@@ -162,8 +162,8 @@
                   }
                 ],
                 "paths": {
-                  "remark-mdx": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` heading ids: MDX fails on them otherwise.",
-                  "micromark-extension-mdxjs": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` heading ids: MDX fails on them otherwise."
+                  "remark-mdx": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` custom ids: MDX fails on them otherwise.",
+                  "micromark-extension-mdxjs": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` custom ids: MDX fails on them otherwise."
                 }
               }
             }
@@ -191,8 +191,8 @@
                   }
                 ],
                 "paths": {
-                  "remark-mdx": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` heading ids: MDX fails on them otherwise.",
-                  "micromark-extension-mdxjs": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` heading ids: MDX fails on them otherwise."
+                  "remark-mdx": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` custom ids: MDX fails on them otherwise.",
+                  "micromark-extension-mdxjs": "Parse MDX with `parseMarkdownBody` or `tokenizeMarkdownBody`, which read `{#id}` custom ids: MDX fails on them otherwise."
                 }
               }
             }

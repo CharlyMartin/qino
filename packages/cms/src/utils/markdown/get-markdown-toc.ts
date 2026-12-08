@@ -1,7 +1,6 @@
 import GithubSlugger from "github-slugger";
 
 import type { MarkdownHeadingLevel } from "../../types/markdown-toc";
-import { getHeadingId } from "./get-heading-id";
 import { getHeadingText } from "./get-heading-text";
 import { getMarkdownHeadings } from "./get-markdown-headings";
 import { getRenderedFootnotes } from "./get-rendered-footnotes";
@@ -51,7 +50,7 @@ export function getMarkdownToc({
     // so the others don't count toward duplicates, `{#id}` included.
     if (slug && !listed) return [];
 
-    let id = getHeadingId(node);
+    let id = node.data?.id;
     if (id == null && slug) {
       id = getUniqueId(slug(text), usedIds);
     } else if (id == null) {

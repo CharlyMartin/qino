@@ -172,6 +172,17 @@ describe("getMarkdownToc", () => {
     }
   });
 
+  test("uses a {#id} nested in the heading, and keeps a second one as text", () => {
+    const body = "## *Install {#install}*\n\n## A {#a} {#b}";
+
+    for (const mdx of [false, true]) {
+      expect(getMarkdownToc({ body, mdx })).toEqual([
+        { heading: 2, id: "install", text: "Install" },
+        { heading: 2, id: "a", text: "A {#b}" },
+      ]);
+    }
+  });
+
   test("leaves {#id}-like lines in code blocks alone", () => {
     const body = "~~~md\n~~~ {#example}\n## Not a heading\n~~~\n\n## Real";
 
