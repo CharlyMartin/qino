@@ -43,3 +43,9 @@ _Avoid_: Nested llms.txt, sub-llms.txt
 **Image manifest**:
 The record `qino build` keeps of each image an image field references: its size, dimensions and blur placeholder. A deployed server reads it in place of image files it doesn't have.
 _Avoid_: Lock file, image cache, image metadata
+
+## Markdown
+
+**Custom id**:
+The id a heading's Markdown gives it with `{#id}`, in place of the one slugged from its text.
+_Avoid_: Anchor id (the slugged one), explicit id
