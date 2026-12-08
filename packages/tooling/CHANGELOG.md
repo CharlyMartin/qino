@@ -1,5 +1,11 @@
 # @qino/tooling
 
+## 0.10.1
+
+### Patch Changes
+
+- [#434](https://github.com/CharlyMartin/qino/pull/434) [`ed43255`](https://github.com/CharlyMartin/qino/commit/ed432556a9509708902e55e4df2b77185b016e40) Thanks [@Markdown2049](https://github.com/Markdown2049)! - Fixes `remarkBody`'s type, so react-markdown's `remarkPlugins` accepts it in a project without `remark-gfm` or `remark-mdx`, where it needed a cast.
+
 ## 0.10.0
 
 ### Minor Changes
