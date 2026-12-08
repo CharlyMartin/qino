@@ -16,4 +16,8 @@ describe("getMarkdownProse", () => {
       getMarkdownProse("# Hello {#hello}\n\nRun <Callout>this</Callout> it.\n"),
     ).toBe("Hello Run it.");
   });
+
+  test("keeps a {#id} outside a heading, which is text", () => {
+    expect(getMarkdownProse("Some {#x} text.\n")).toBe("Some {#x} text.");
+  });
 });
