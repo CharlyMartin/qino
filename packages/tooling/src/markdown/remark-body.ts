@@ -3,10 +3,7 @@ import type { Extension as MicromarkExtension } from "micromark-util-types";
 
 import { bodyParseOptions } from "./body-parse-options";
 
-type RemarkBodyOptions = {
-  /** Parses the body as MDX, where `{name}` is an expression. */
-  mdx: boolean;
-};
+type RemarkBodyOptions = Parameters<typeof bodyParseOptions>[0];
 
 // What the plugin reads of a unified processor, so `unified` isn't needed
 // for its types.

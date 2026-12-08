@@ -30,6 +30,24 @@ describe("remarkBody", () => {
     },
   );
 
+  test("adds to the extensions a processor already has", () => {
+    const processor = unified()
+      .use(remarkParse)
+      .use(remarkBody, { mdx: false })
+      .use(remarkBody, { mdx: false })
+      .use(remarkRehype);
+
+    expect(
+      processor.runSync(processor.parse("## Intro {#intro}")).children,
+    ).toMatchObject([
+      {
+        tagName: "h2",
+        properties: { id: "intro" },
+        children: [{ value: "Intro" }],
+      },
+    ]);
+  });
+
   test("reads MDX expressions only with mdx: true", () => {
     // Without a handler, remark-rehype keeps an expression's code as text.
     expect(render("{1 + 1}", true).children).toMatchObject([
