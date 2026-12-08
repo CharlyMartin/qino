@@ -5,6 +5,12 @@ import { describe, expect, test } from "vitest";
 
 import { remarkBody } from "./remark-body";
 
+// A processor whose data declares none of the parser's extensions, as
+// unified's own does when no plugin's types declare them: react-markdown
+// calls its plugins with one, in a project without remark-gfm.
+type BareProcessor = { data(): { settings?: Record<string, unknown> } };
+type BarePlugin = (this: BareProcessor, options: { mdx: boolean }) => void;
+
 // The pipeline react-markdown runs: parse, then turn Markdown into HTML.
 function render(body: string, mdx: boolean) {
   const processor = unified()
@@ -46,6 +52,13 @@ describe("remarkBody", () => {
         children: [{ value: "Intro" }],
       },
     ]);
+  });
+
+  test("types as a plugin of a processor whose data declares no extensions", () => {
+    // Checked by tsc: before 0.10.1, react-markdown refused it without a cast.
+    const plugin: BarePlugin = remarkBody;
+
+    expect(plugin).toBe(remarkBody);
   });
 
   test("reads MDX expressions only with mdx: true", () => {
