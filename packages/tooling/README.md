@@ -20,6 +20,7 @@ pnpm add @qino/tooling
   - `isLocalMediaUrl(url)` and `normalizeMediaUrl(url)`: a URL in `mediaFolder` starts with one `/`; normalizing drops the query and hash and decodes each segment
 - From `@qino/tooling/markdown`, to parse a body as qino does. Needs no zod:
   - `bodyParseOptions({ mdx })`: the options to pass to `fromMarkdown`: GFM, MDX when `mdx` is set, and `{#id}` custom ids
+  - `remarkBody({ mdx })`: the same, as a remark plugin. Use it in place of `remark-gfm` and `remark-mdx`, such as in react-markdown: `remarkPlugins={[[remarkBody, { mdx }]]}`
   - `micromarkHeadingId()` and `headingIdFromMarkdown()`: the micromark and mdast extensions for `{#id}` custom ids, to use together. A heading's first `{#id}` sets its `data.id` and `data.hProperties.id`, and leaves its text; any other stays text. Add `micromarkHeadingId()` after `mdxjs()`, so MDX doesn't take `{#id}` for an expression
 
 ## License
