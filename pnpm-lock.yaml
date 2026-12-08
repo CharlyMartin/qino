@@ -373,9 +373,6 @@ importers:
       '@types/pluralize':
         specifier: 0.0.33
         version: 0.0.33
-      mdast-util-from-markdown:
-        specifier: 2.1.0
-        version: 2.1.0(supports-color@7.2.0)
       micromark:
         specifier: 4.0.3
         version: 4.0.3(supports-color@7.2.0)

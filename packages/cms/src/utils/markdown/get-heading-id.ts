@@ -1,6 +1,6 @@
 import type { Heading } from "mdast";
 
-/** The heading's `{#id}`, parsed by `remarkHeadingId`. */
+/** The heading's custom id, from its `{#id}`. */
 export function getHeadingId(heading: Heading) {
-  return heading.children.find((child) => child.type == "headingId")?.value;
+  return heading.data?.id;
 }

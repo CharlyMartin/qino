@@ -1,20 +1,17 @@
-import remarkGfm from "remark-gfm";
-import remarkMdx from "remark-mdx";
+import { remarkBody } from "@qino/tooling/markdown";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
-
-import { remarkHeadingId } from "./remark-heading-id";
 
 type ParseMarkdownBodyOptions = {
   /** Parses MDX, falling back to Markdown when it fails. Defaults to `true`. */
   mdx?: boolean;
 };
 
-const gfmParser = unified().use(remarkParse).use(remarkGfm);
-// Both read `{#id}` into `headingId` nodes, as MDX fails on `{#id}` otherwise.
-// After `remark-mdx`, so `{#id}` is tried before an MDX expression.
-const markdownParser = gfmParser().use(remarkHeadingId);
-const mdxParser = gfmParser().use(remarkMdx).use(remarkHeadingId);
+// Both read `{#id}` as the heading's custom id, as MDX fails on it otherwise.
+const markdownParser = unified().use(remarkParse).use(remarkBody, {
+  mdx: false,
+});
+const mdxParser = unified().use(remarkParse).use(remarkBody, { mdx: true });
 
 export function parseMarkdownBody(
   body: string,

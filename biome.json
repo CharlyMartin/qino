@@ -202,7 +202,6 @@
     },
     {
       "includes": [
-        "packages/cms/src/utils/markdown/parse-markdown-body.ts",
         "packages/cms/src/utils/markdown/tokenize-markdown-body.ts",
         "packages/cms/src/**/*.test.ts",
         "!packages/cms/src/types/**"
