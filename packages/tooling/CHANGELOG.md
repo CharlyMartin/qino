@@ -1,5 +1,32 @@
 # @qino/tooling
 
+## 0.10.0
+
+### Minor Changes
+
+- [#419](https://github.com/CharlyMartin/qino/pull/419) [`2cb00ff`](https://github.com/CharlyMartin/qino/commit/2cb00ff6baec8c7c15dd1b2c2f222642bbc36b1e) Thanks [@Markdown2049](https://github.com/Markdown2049)! - Adds the site URL to `config.json` as `config.siteUrl` when `initQino` sets `siteUrl`, so the cloud UI can show editors where the site lives. Without `siteUrl`, the key is left out. `configFileSchema` and `ConfigFile` accept it, and reject a value that isn't an http(s) origin, such as one with a path or credentials.
+
+  Projects with `cloud` and `siteUrl` get a new `config.json`: run `qino build` after upgrading, or `qino check` reports it out of date.
+
+- [#430](https://github.com/CharlyMartin/qino/pull/430) [`fd26508`](https://github.com/CharlyMartin/qino/commit/fd26508b050f15b43d3263c8bfc1a8321d5b6b27) Thanks [@Markdown2049](https://github.com/Markdown2049)! - Adds `bodyParseOptions({ mdx })` and `remarkBody({ mdx })` to `@qino/tooling/markdown`, so a tool parses a body exactly as qino reads it: GFM, MDX when `mdx` is set, and `{#id}` custom ids. `bodyParseOptions` returns the options to pass to `fromMarkdown`:
+
+  ```ts
+  import { fromMarkdown } from "mdast-util-from-markdown";
+  import { bodyParseOptions } from "@qino/tooling/markdown";
+
+  const tree = fromMarkdown(body, bodyParseOptions({ mdx: true }));
+  ```
+
+  `remarkBody({ mdx })` is the same setup as a remark plugin, for unified pipelines such as react-markdown. Use it in place of `remark-gfm` and `remark-mdx`:
+
+  ```tsx
+  <Markdown remarkPlugins={[[remarkBody, { mdx }]]}>{body}</Markdown>
+  ```
+
+  Also adds `headingIdFromMarkdown()`, the mdast side of `micromarkHeadingId()`. A heading's first `{#id}` sets its id, as `data.id` and `data.hProperties.id` like `remark-custom-heading-id` does, and is left out of the heading's text: `## Intro {#intro}` reads "Intro", not "Intro intro". Any other `{#id}` stays as text. Use the two together.
+
+  `extractMediaLinks` and `extractMediaCandidates` now read `{#id}` in Markdown bodies too, as they already did in MDX.
+
 ## 0.9.0
 
 ### Minor Changes

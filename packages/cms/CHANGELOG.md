@@ -1,5 +1,22 @@
 # @qino/cms
 
+## 0.26.0
+
+### Minor Changes
+
+- [#419](https://github.com/CharlyMartin/qino/pull/419) [`2cb00ff`](https://github.com/CharlyMartin/qino/commit/2cb00ff6baec8c7c15dd1b2c2f222642bbc36b1e) Thanks [@Markdown2049](https://github.com/Markdown2049)! - Adds the site URL to `config.json` as `config.siteUrl` when `initQino` sets `siteUrl`, so the cloud UI can show editors where the site lives. Without `siteUrl`, the key is left out. `configFileSchema` and `ConfigFile` accept it, and reject a value that isn't an http(s) origin, such as one with a path or credentials.
+
+  Projects with `cloud` and `siteUrl` get a new `config.json`: run `qino build` after upgrading, or `qino check` reports it out of date.
+
+### Patch Changes
+
+- [#432](https://github.com/CharlyMartin/qino/pull/432) [`0bc836d`](https://github.com/CharlyMartin/qino/commit/0bc836d2f5062c90010803e736c0667cf15ff5b0) Thanks [@Markdown2049](https://github.com/Markdown2049)! - Changes how qino reads a few uncommon `{#id}` custom ids, now that it parses bodies with `@qino/tooling`'s `remarkBody`:
+
+  - A `{#id}` nested in a heading, such as `## *Install {#install}*`, now sets the heading's id in `_toc`: `install`, not `install-`.
+  - A heading's second `{#id}`, or a `{#id}` outside any heading, now stays as text: in `_toc` text, in `_stats` (such as `wordCount`), and in `llms.txt` and `index.md`. For example, `## A {#a} {#b}` lists as `A {#b}`.
+
+  A heading with one `{#id}` reads as before.
+
 ## 0.25.0
 
 ### Minor Changes
