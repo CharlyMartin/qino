@@ -1,11 +1,7 @@
 import type { Nodes } from "mdast";
 import { fromMarkdown } from "mdast-util-from-markdown";
-import { gfmFromMarkdown } from "mdast-util-gfm";
-import { mdxFromMarkdown } from "mdast-util-mdx";
-import { gfm } from "micromark-extension-gfm";
-import { mdxjs } from "micromark-extension-mdxjs";
 
-import { micromarkHeadingId } from "../markdown/micromark-heading-id";
+import { bodyParseOptions } from "../markdown/body-parse-options";
 import { extractHtmlAttributeUrls } from "./extract-html-attribute-urls";
 
 const MEDIA_ATTRIBUTES = new Set(["src", "poster"]);
@@ -22,14 +18,7 @@ export function scanMarkdownBody(
   content: string,
   { mdx }: ScanMarkdownBodyOptions,
 ) {
-  // GFM matches how most sites render; without it a table is one paragraph.
-  // `micromarkHeadingId` keeps MDX from taking `{#id}` for an expression.
-  const tree = fromMarkdown(content, {
-    extensions: mdx ? [gfm(), mdxjs(), micromarkHeadingId()] : [gfm()],
-    mdastExtensions: mdx
-      ? [gfmFromMarkdown(), mdxFromMarkdown()]
-      : [gfmFromMarkdown()],
-  });
+  const tree = fromMarkdown(content, bodyParseOptions({ mdx }));
 
   const links: Array<Link> = [];
   const definitions: Array<Link & { identifier: string }> = [];

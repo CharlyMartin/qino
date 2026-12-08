@@ -96,7 +96,7 @@
     {
       "includes": [
         "packages/tooling/src/**",
-        "!packages/tooling/src/media/scan-markdown-body.ts",
+        "!packages/tooling/src/markdown/body-parse-options.ts",
         "!**/*.test.ts"
       ],
       "linter": {
@@ -106,8 +106,8 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "remark-mdx": "Parse MDX with `scanMarkdownBody`, which reads `{#id}` heading ids: MDX fails on them otherwise.",
-                  "micromark-extension-mdxjs": "Parse MDX with `scanMarkdownBody`, which reads `{#id}` heading ids: MDX fails on them otherwise."
+                  "remark-mdx": "Parse MDX with `bodyParseOptions`, which reads `{#id}` custom ids: MDX fails on them otherwise.",
+                  "micromark-extension-mdxjs": "Parse MDX with `bodyParseOptions`, which reads `{#id}` custom ids: MDX fails on them otherwise."
                 }
               }
             }

@@ -427,6 +427,9 @@ importers:
 
   packages/tooling:
     dependencies:
+      '@types/mdast':
+        specifier: 4.0.4
+        version: 4.0.4
       htmlparser2:
         specifier: 12.0.0
         version: 12.0.0
@@ -455,9 +458,6 @@ importers:
       '@arethetypeswrong/cli':
         specifier: 0.18.5
         version: 0.18.5
-      '@types/mdast':
-        specifier: 4.0.4
-        version: 4.0.4
       '@types/node':
         specifier: 22.19.18
         version: 22.19.18
