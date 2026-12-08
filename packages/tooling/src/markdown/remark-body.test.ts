@@ -1,7 +1,7 @@
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
-import { describe, expect, test } from "vitest";
+import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { remarkBody } from "./remark-body";
 
@@ -55,10 +55,9 @@ describe("remarkBody", () => {
   });
 
   test("types as a plugin of a processor whose data declares no extensions", () => {
-    // Checked by tsc: before 0.10.1, react-markdown refused it without a cast.
-    const plugin: BarePlugin = remarkBody;
-
-    expect(plugin).toBe(remarkBody);
+    // Checked by tsc (`pnpm check-types`), not by vitest: before this fix,
+    // react-markdown refused it without a cast.
+    expectTypeOf(remarkBody).toExtend<BarePlugin>();
   });
 
   test("reads MDX expressions only with mdx: true", () => {
