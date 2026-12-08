@@ -11,6 +11,6 @@ import { bodyParseOptions } from "@qino/tooling/markdown";
 const tree = fromMarkdown(body, bodyParseOptions({ mdx: true }));
 ```
 
-Also adds `headingIdFromMarkdown()`, the mdast side of `micromarkHeadingId()`. A heading's first `{#id}` becomes its id, set as `data.id` and `data.hProperties.id` like `remark-custom-heading-id` does, and leaves the heading's text: `## Intro {#intro}` reads "Intro", not "Intro intro". Any other `{#id}` stays as text. Use the two together.
+Also adds `headingIdFromMarkdown()`, the mdast side of `micromarkHeadingId()`. A heading's first `{#id}` sets its id, as `data.id` and `data.hProperties.id` like `remark-custom-heading-id` does, and is left out of the heading's text: `## Intro {#intro}` reads "Intro", not "Intro intro". Any other `{#id}` stays as text. Use the two together.
 
 `extractMediaLinks` and `extractMediaCandidates` now read `{#id}` in Markdown bodies too, as they already did in MDX.

@@ -69,6 +69,26 @@ describe("bodyParseOptions", () => {
     }
   });
 
+  test.each([
+    ["after another node", "*a*{#x} suffix", "{#x} suffix", 4],
+    ["as a heading's second id", "## {#a}{#b} suffix", "{#b} suffix", 8],
+  ])(
+    "keeps a text {#id} %s whole, with its position",
+    (_, body, value, column) => {
+      for (const mdx of [true, false]) {
+        const [block] = parse(body, mdx).children;
+        const text =
+          block && "children" in block ? block.children.at(-1) : null;
+
+        expect(text).toMatchObject({
+          type: "text",
+          value,
+          position: { start: { column }, end: { column: body.length + 1 } },
+        });
+      }
+    },
+  );
+
   test("keeps {#id} outside a heading as text", () => {
     for (const mdx of [true, false]) {
       expect(parse("a {#b} c", mdx).children).toMatchObject([
@@ -77,9 +97,12 @@ describe("bodyParseOptions", () => {
     }
   });
 
-  test("decodes character references in an id", () => {
-    expect(firstHeading("## A {#a&amp;b&#45;c}", true).data?.id).toBe("a&b-c");
-  });
+  test.each([true, false])(
+    "decodes character references in an id, with mdx: %s",
+    (mdx) => {
+      expect(firstHeading("## A {#a&amp;b&#45;c}", mdx).data?.id).toBe("a&b-c");
+    },
+  );
 
   test("leaves other braces to MDX, and to text without it", () => {
     const body = "## A {#a}\n\n{1 + 1}";

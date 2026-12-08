@@ -19,11 +19,11 @@ type BodyParseOptionsOptions = {
 export function bodyParseOptions({ mdx }: BodyParseOptionsOptions) {
   // After `mdxjs()`, so `{#id}` is tried before an MDX expression.
   return {
-    extensions: mdx
-      ? [gfm(), mdxjs(), micromarkHeadingId()]
-      : [gfm(), micromarkHeadingId()],
-    mdastExtensions: mdx
-      ? [gfmFromMarkdown(), mdxFromMarkdown(), headingIdFromMarkdown()]
-      : [gfmFromMarkdown(), headingIdFromMarkdown()],
+    extensions: [gfm(), ...(mdx ? [mdxjs()] : []), micromarkHeadingId()],
+    mdastExtensions: [
+      gfmFromMarkdown(),
+      ...(mdx ? [mdxFromMarkdown()] : []),
+      headingIdFromMarkdown(),
+    ],
   };
 }
