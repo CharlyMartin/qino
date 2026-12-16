@@ -1,6 +1,7 @@
+import { describePagePathError } from "@qino/tooling/pages";
+
 import type { PagesConfig, ResolvedPages } from "../../types/pages";
 import { toOneLine } from "../page-markdown/to-one-line";
-import { describePagePathError } from "./describe-page-path-error";
 
 type ResolvePagesParams = {
   pages: PagesConfig | undefined;

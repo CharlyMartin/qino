@@ -22,6 +22,9 @@ pnpm add @qino/tooling
   - `bodyParseOptions({ mdx })`: the options to pass to `fromMarkdown`: GFM, MDX when `mdx` is set, and `{#id}` custom ids
   - `remarkBody({ mdx })`: the same, as a remark plugin. Use it in place of `remark-gfm` and `remark-mdx`, such as in react-markdown: `remarkPlugins={[[remarkBody, { mdx }]]}`
   - `micromarkHeadingId()` and `headingIdFromMarkdown()`: the micromark and mdast extensions for `{#id}` custom ids, to use together. A heading's first `{#id}` sets its `data.id` and `data.hProperties.id`, and leaves its text; any other stays text. Add `micromarkHeadingId()` after `mdxjs()`, so MDX doesn't take `{#id}` for an expression
+- From `@qino/tooling/pages`, to read page paths as `qino build` does. Needs no zod:
+  - `fillEntryPagePath(pattern, slug)`: an entry page's path, with `{slug}` replaced and each segment URL-encoded. A tree's slug keeps its slashes: `"guides/q&a"` fills `"/docs/{slug}"` as `"/docs/guides/q%26a"`
+  - `describePagePathError(path, { label, takesSlug })`: what's wrong with a page path, as `qino build` words it, or `undefined`. `label` names it in the message, such as `"pages.entry"`; `takesSlug` requires `{slug}` once
 
 ## License
 
