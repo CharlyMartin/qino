@@ -1,5 +1,18 @@
 # @qino/tooling
 
+## 0.11.0
+
+### Minor Changes
+
+- [#448](https://github.com/CharlyMartin/qino/pull/448) [`fd60cc0`](https://github.com/CharlyMartin/qino/commit/fd60cc0469a50cf06dc64a0d003ef489580bddfc) Thanks [@Markdown2049](https://github.com/Markdown2049)! - Adds each primitive's page path to `config.json`, so the cloud UI can link to the site's pages from a body. A collection or a tree with `pages` gets `"pages": { "entry": "/blog/{slug}" }`, and an item with `page` gets `"page": "/about"`, from either of its forms. `@qino/tooling`'s `parseConfigFile` reads both, and refuses a malformed one with the message `qino build` gives.
+
+  If your project sets `cloud` and declares `pages` or `page`, run `qino build` and commit `qino/_generated/config.json`. Until you do, `qino check` reports it as out of date.
+
+- [#447](https://github.com/CharlyMartin/qino/pull/447) [`9a04938`](https://github.com/CharlyMartin/qino/commit/9a049382890210082692419712c25060daa9b7af) Thanks [@Markdown2049](https://github.com/Markdown2049)! - Adds `@qino/tooling/pages`, so a tool reads page paths exactly as `qino build` does:
+
+  - `fillEntryPagePath(pattern, slug)` fills an entry page's path, URL-encoding each segment of the slug and keeping a tree's slashes: `"guides/q&a"` fills `"/docs/{slug}"` as `"/docs/guides/q%26a"`.
+  - `describePagePathError(path, { label, takesSlug })` returns what's wrong with a page path, in `qino build`'s words, or `undefined`.
+
 ## 0.10.1
 
 ### Patch Changes
