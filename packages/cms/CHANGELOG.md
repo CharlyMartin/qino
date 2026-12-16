@@ -1,5 +1,17 @@
 # @qino/cms
 
+## 0.27.0
+
+### Minor Changes
+
+- [#448](https://github.com/CharlyMartin/qino/pull/448) [`fd60cc0`](https://github.com/CharlyMartin/qino/commit/fd60cc0469a50cf06dc64a0d003ef489580bddfc) Thanks [@Markdown2049](https://github.com/Markdown2049)! - Adds each primitive's page path to `config.json`, so the cloud UI can link to the site's pages from a body. A collection or a tree with `pages` gets `"pages": { "entry": "/blog/{slug}" }`, and an item with `page` gets `"page": "/about"`, from either of its forms. `@qino/tooling`'s `parseConfigFile` reads both, and refuses a malformed one with the message `qino build` gives.
+
+  If your project sets `cloud` and declares `pages` or `page`, run `qino build` and commit `qino/_generated/config.json`. Until you do, `qino check` reports it as out of date.
+
+### Patch Changes
+
+- [#441](https://github.com/CharlyMartin/qino/pull/441) [`a17dfa7`](https://github.com/CharlyMartin/qino/commit/a17dfa7be6b2fa5eac184f128a71a5d5acc89e55) Thanks [@CharlyMartin](https://github.com/CharlyMartin)! - Fixes Next.js 16.5 apps loading two copies of `sharp`, which logged a warning about duplicate libvips classes on macOS. `sharp` is now 0.35.6, the version Next.js 16.5 installs. On Next.js 16.4, run `pnpm dedupe` if your lockfile ends up with two versions
+
 ## 0.26.0
 
 ### Minor Changes
