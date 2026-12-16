@@ -9,7 +9,11 @@ type DescribePagePathErrorOptions = {
 
 const TOKEN = /\{[^}]*\}/g;
 
-/** What's wrong with a `pages` path, or `undefined` when nothing is. */
+/**
+ * What's wrong with a page path, in `qino build`'s words, or `undefined` when
+ * nothing is: a collection's or a tree's `pages.index` and `pages.entry`, or
+ * an item's `page`.
+ */
 export function describePagePathError(
   path: string,
   { label, takesSlug }: DescribePagePathErrorOptions,
