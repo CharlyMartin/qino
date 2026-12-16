@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { pagePath } from "./page-path";
+import { pagePathSchema } from "./page-path-schema";
 
 /** A collection's or a tree's `pages`: its entry page's path only. */
 export const pagesSchema = z.object({
-  entry: pagePath({ label: "pages.entry", takesSlug: true }),
+  entry: pagePathSchema({ label: "pages.entry", takesSlug: true }),
 });

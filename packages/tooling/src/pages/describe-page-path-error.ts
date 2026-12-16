@@ -1,6 +1,6 @@
 import { staysOnSite } from "./stays-on-site";
 
-type DescribePagePathErrorOptions = {
+export type DescribePagePathErrorOptions = {
   /** Names the option in the message, such as `"pages.entry"`. */
   label: string;
   /** Whether the path takes `{slug}`, once. */

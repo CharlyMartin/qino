@@ -213,6 +213,7 @@ describe("createConfigFile", () => {
         expect(primitive).not.toHaveProperty("pages");
       }
       expect(json.items["pages/home.md"]).not.toHaveProperty("page");
+      expect(configV1Schema.parse(json)).toEqual(json);
     });
   });
 

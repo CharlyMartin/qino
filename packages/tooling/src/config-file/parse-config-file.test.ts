@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { ZodError } from "zod";
 
-import { configFileSchema } from "../schema/config-file";
 import { parseConfigFile } from "./parse-config-file";
 
 const media = { saveFileAs: "{id}/{name}-{hash}" };
@@ -74,13 +73,15 @@ function setup() {
   };
 }
 
-/** The path and message of each issue that refuses `json`. */
+/** The path and message of each issue `parseConfigFile` refuses `json` with. */
 function getIssues(json: unknown) {
-  const result = configFileSchema.safeParse(json);
-  return (result.error?.issues ?? []).map(({ path, message }) => ({
-    path,
-    message,
-  }));
+  try {
+    parseConfigFile(json);
+    return [];
+  } catch (error) {
+    if (!(error instanceof ZodError)) throw error;
+    return error.issues.map(({ path, message }) => ({ path, message }));
+  }
 }
 
 describe("parseConfigFile", () => {
