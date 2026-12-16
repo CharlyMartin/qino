@@ -1,5 +1,5 @@
-// Imports every entry point in `publishConfig.exports`, so `check-dist` fails
-// on one that doesn't load, a new subpath included without listing it here.
+// Imports every entry point in `publishConfig.exports`, a new subpath
+// included, so `check-dist` fails on one that doesn't load.
 import { readFileSync } from "node:fs";
 
 const packageJsonUrl = new URL("../package.json", import.meta.url);
