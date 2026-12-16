@@ -100,6 +100,9 @@
       "extension": ".md",
       "displayAs": "Blog posts",
       "displayEntryAs": "{title}",
+      "pages": {
+        "entry": "/posts/{slug}"
+      },
       "body": {
         "format": "markdown"
       },
@@ -289,6 +292,9 @@
       "displayEntryAs": "{title}",
       "titleField": "title",
       "orderFileName": "_order.json",
+      "pages": {
+        "entry": "/docs/{slug}"
+      },
       "body": {
         "format": "mdx"
       },

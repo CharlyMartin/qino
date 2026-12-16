@@ -135,6 +135,88 @@ describe("createConfigFile", () => {
     expect(json).toMatchObject({ collections: {}, items: {}, trees: {} });
   });
 
+  describe("page paths", () => {
+    function setupPages() {
+      const qino = initQino({
+        contentFolder: "content",
+        mediaFolder: "public",
+        siteUrl: "https://example.com",
+        cloud,
+      });
+      const schema = z.object({ title: z.string() });
+      const params = {
+        context: qino[QinoConfigMarker],
+        collections: [
+          qino.defineCollection({
+            directory: "posts",
+            schema,
+            extension: ".md",
+            pages: {
+              index: "/blog",
+              entry: "/blog/{slug}",
+              title: "Blog",
+              llmsFull: false,
+            },
+          }),
+        ],
+        trees: [
+          qino.defineTree({
+            directory: "docs",
+            schema,
+            extension: ".mdx",
+            titleField: "title",
+            pages: { index: "/docs", entry: "/docs/{slug}/", title: "Docs" },
+          }),
+        ],
+      };
+      return { qino, schema, params };
+    }
+
+    test("writes the entry page's path of a collection and a tree with pages, and only it", () => {
+      const { params } = setupPages();
+      const json = JSON.parse(createConfigFile(params));
+
+      expect(json.collections.posts.pages).toEqual({ entry: "/blog/{slug}" });
+      expect(json.trees.docs.pages).toEqual({ entry: "/docs/{slug}/" });
+      expect(configV1Schema.parse(json)).toEqual(json);
+    });
+
+    test("writes the page path of an item with page, in both forms", () => {
+      const { qino, schema } = setupPages();
+      const json = JSON.parse(
+        createConfigFile({
+          context: qino[QinoConfigMarker],
+          items: [
+            qino.defineItem({ file: "about.md", schema, page: "/about" }),
+            qino.defineItem({
+              file: "home.md",
+              schema,
+              page: { path: "/", markdownComponents: {} },
+            }),
+          ],
+        }),
+      );
+
+      expect(json.items["about.md"].page).toBe("/about");
+      expect(json.items["home.md"].page).toBe("/");
+      expect(configV1Schema.parse(json)).toEqual(json);
+    });
+
+    test("writes none for primitives without them", () => {
+      const json = JSON.parse(createConfigFile(setup()));
+
+      for (const primitive of [
+        json.collections.posts,
+        json.collections.authors,
+        json.trees.docs,
+      ]) {
+        expect(primitive).not.toHaveProperty("pages");
+      }
+      expect(json.items["pages/home.md"]).not.toHaveProperty("page");
+      expect(configV1Schema.parse(json)).toEqual(json);
+    });
+  });
+
   test("matches the cloud UI's schema, without unknown keys", () => {
     const qino = initQino({
       contentFolder: "content",

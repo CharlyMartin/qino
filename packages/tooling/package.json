@@ -47,7 +47,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "biome check .",
-    "check-dist": "node --input-type=module -e \"await import('./dist/index.mjs'); await import('./dist/frontmatter.mjs'); await import('./dist/relations.mjs'); await import('./dist/media.mjs'); await import('./dist/markdown.mjs'); await import('./dist/pages.mjs')\" && publint && pnpm pack --out .check-dist.tgz && attw .check-dist.tgz --profile esm-only; status=$?; node -e \"require('node:fs').rmSync('.check-dist.tgz',{force:true})\"; exit $status"
+    "check-dist": "node scripts/import-dist.mjs && publint && pnpm pack --out .check-dist.tgz && attw .check-dist.tgz --profile esm-only; status=$?; node -e \"require('node:fs').rmSync('.check-dist.tgz',{force:true})\"; exit $status"
   },
   "publishConfig": {
     "access": "public",
