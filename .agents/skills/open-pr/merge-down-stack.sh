@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Merges a base into the first branch of a ticket stack, then each branch into
 # the next, without rebasing:
-# `.claude/skills/ship/merge-down-stack.sh main feat/a feat/b ...`. After each
+# `.claude/skills/open-pr/merge-down-stack.sh main feat/a feat/b ...`. After each
 # merge it runs that branch's own checks, the `run:` steps of its CI
 # workflow's `test` job, since an older branch can predate `pnpm check`. It
 # stops at a conflict or a failing check: fix it, commit, and run the same
