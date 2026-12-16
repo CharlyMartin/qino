@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { ZodError } from "zod";
 
+import { configFileSchema } from "../schema/config-file";
 import { parseConfigFile } from "./parse-config-file";
 
 const media = { saveFileAs: "{id}/{name}-{hash}" };
@@ -73,6 +74,15 @@ function setup() {
   };
 }
 
+/** The path and message of each issue that refuses `json`. */
+function getIssues(json: unknown) {
+  const result = configFileSchema.safeParse(json);
+  return (result.error?.issues ?? []).map(({ path, message }) => ({
+    path,
+    message,
+  }));
+}
+
 describe("parseConfigFile", () => {
   test("parses a version 1 config file", () => {
     const json = setup();
@@ -138,6 +148,69 @@ describe("parseConfigFile", () => {
 
     expect(() => parseConfigFile(json)).toThrow(ZodError);
   });
+
+  test("keeps page paths", () => {
+    const json = setup();
+    const withPages = {
+      ...json,
+      collections: {
+        posts: { ...json.collections.posts, pages: { entry: "/blog/{slug}" } },
+      },
+      items: {
+        "pages/home.json": { ...json.items["pages/home.json"], page: "/" },
+      },
+      trees: {
+        docs: { ...json.trees.docs, pages: { entry: "/docs/{slug}/" } },
+      },
+    };
+
+    const parsed = parseConfigFile(withPages);
+    expect(parsed.collections.posts?.pages?.entry).toBe("/blog/{slug}");
+    expect(parsed.trees.docs?.pages?.entry).toBe("/docs/{slug}/");
+    expect(parsed.items["pages/home.json"]?.page).toBe("/");
+  });
+
+  test("rejects a malformed entry page path, with qino build's message", () => {
+    const json = setup();
+    const withPages = {
+      ...json,
+      collections: {
+        posts: { ...json.collections.posts, pages: { entry: "blog/{slug}" } },
+      },
+      trees: { docs: { ...json.trees.docs, pages: { entry: "/docs" } } },
+    };
+
+    expect(getIssues(withPages)).toEqual([
+      {
+        path: ["collections", "posts", "pages", "entry"],
+        message: 'pages.entry "blog/{slug}" must start with "/".',
+      },
+      {
+        path: ["trees", "docs", "pages", "entry"],
+        message: 'pages.entry "/docs" must contain {slug} once.',
+      },
+    ]);
+  });
+
+  test.each([
+    ["/about/{slug}", 'page "/about/{slug}" takes no token.'],
+    ["about", 'page "about" must start with "/".'],
+  ])(
+    "rejects the item page path %j, with qino build's message",
+    (page, message) => {
+      const json = setup();
+      const withPage = {
+        ...json,
+        items: {
+          "pages/home.json": { ...json.items["pages/home.json"], page },
+        },
+      };
+
+      expect(getIssues(withPage)).toEqual([
+        { path: ["items", "pages/home.json", "page"], message },
+      ]);
+    },
+  );
 
   test("rejects review turned on without its settings", () => {
     const json = setup();

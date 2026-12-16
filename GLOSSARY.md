@@ -18,6 +18,10 @@ _Avoid_: Entry URL, post page, route
 The page of the consumer's website that lists a collection's or a tree's entries. Items have none.
 _Avoid_: Listing page, archive
 
+**Page path**:
+A page's path on the site, such as `/about`. An entry page's path holds `{slug}` where each entry's slug goes, such as `/blog/{slug}`.
+_Avoid_: Address, page address, link pattern, route, `linkEntryAs`
+
 **Page Markdown**:
 The standalone Markdown document of an entry page or an index page, served to agents in place of the page.
 _Avoid_: Agent Markdown, LLM Markdown, Markdown view, raw, markdown (the entry's body field), an entry page's page Markdown (an entry page's Markdown)
