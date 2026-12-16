@@ -144,6 +144,8 @@ With `{hash}`, an upload never overwrites another file, and each URL always serv
 
 `config.json` holds every value resolved, so the cloud UI doesn't reimplement defaults: `branchPrefix`, `reviewBeforePublish`'s settings, and `media.saveFileAs` are filled in, and lists default to `[]`. Each primitive's [`media`](/docs/concepts/media) sits next to its relations, with `maxSize` in bytes, so `"5MB"` becomes `5242880`. `displayAs` and `displayEntryAs` sit at the top level of the primitive, next to `titleField`. `displayAs` defaults to the id, and trees' `displayEntryAs` to `"{<titleField>}"`. Collections leave `displayEntryAs` out when unset. A relation or media rule with a `parse` callback gets `"customFormat": true`, since a function can't be written to JSON. The cloud UI can't run the callback, so it shows those fields read-only.
 
+Each primitive's page path sits at the top level too, so editors can link to the site's pages from a body: a collection's or a tree's [`pages`](/docs/api/collection#pages) as `"pages": { "entry": "/blog/{slug}" }`, and an item's [`page`](/docs/api/item#parameters) as `"page": "/about"`, from either of its forms. A tree's `{slug}` stands for the whole slug, slashes included. The index page's path, its title, `llmsFull` and `markdownComponents` stay out, and a primitive without pages has neither key.
+
 ```json title="qino/_generated/config.json"
 {
   "cloud": {
@@ -157,6 +159,7 @@ With `{hash}`, an upload never overwrites another file, and each URL always serv
     "posts": {
       "displayAs": "Blog posts",
       "displayEntryAs": "{title}",
+      "pages": { "entry": "/blog/{slug}" },
       "media": {
         "cover": { "accepted": "image/webp", "maxSize": 5242880 }
       },
