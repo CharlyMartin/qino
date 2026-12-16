@@ -1,13 +1,13 @@
 ---
-name: ship
-description: Ship finished, reviewed work as a pull request. Use when a change is ready for a PR, or when asked to ship or open a PR.
+name: open-pr
+description: Open a pull request for finished, reviewed work. Use when a change is ready for a PR, or when asked to open a PR.
 metadata:
   internal: true
 ---
 
-# Ship
+# Open PR
 
-Ship when the checks from AGENTS.md are green. If the change touches a published package in a way users notice, add a changeset first with the `changeset` skill.
+Open the PR when the checks from AGENTS.md are green. If the change touches a published package in a way users notice, add a changeset first with the `changeset` skill.
 
 ## 1. Branch
 
@@ -34,9 +34,9 @@ git fetch origin main
 git rebase --onto origin/main <previous ticket's branch> <branch>
 ```
 
-When you ship a PR off `main` while a ticket stack is open, test it against the stack before telling the user how the two interact: merge it into the stack's last branch on a throwaway branch and run `pnpm check`, since a merge without conflicts can still break a rebased branch. Tell the user what the rebase will need, then delete the throwaway branch.
+When you open a PR off `main` while a ticket stack is open, test it against the stack before telling the user how the two interact: merge it into the stack's last branch on a throwaway branch and run `pnpm check`, since a merge without conflicts can still break a rebased branch. Tell the user what the rebase will need, then delete the throwaway branch.
 
-When the stack needs that PR before its own PRs merge, merge `main` down the stack instead, with `.claude/skills/ship/merge-down-stack.sh main <first branch> … <last branch>`. Then push each branch (step 4).
+When the stack needs that PR before its own PRs merge, merge `main` down the stack instead, with `.claude/skills/open-pr/merge-down-stack.sh main <first branch> … <last branch>`. Then push each branch (step 4).
 
 ## 2. Commit
 

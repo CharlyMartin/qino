@@ -62,7 +62,7 @@
       "includes": [
         ".agents/skills/**",
         "!.agents/skills/changeset/**",
-        "!.agents/skills/ship/**"
+        "!.agents/skills/open-pr/**"
       ],
       "formatter": {
         "enabled": false
