@@ -1,9 +1,10 @@
+import { describePagePathError } from "@qino/tooling/pages";
+
 import type {
   ItemPageConfig,
   PagePath,
   ResolvedItemPage,
 } from "../../types/pages";
-import { describePagePathError } from "./describe-page-path-error";
 
 type ResolveItemPageParams = {
   /** The page's path, or an object holding it. */

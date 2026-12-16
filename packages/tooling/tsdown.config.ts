@@ -7,6 +7,7 @@ export default defineConfig({
     relations: "src/relations/index.ts",
     media: "src/media/index.ts",
     markdown: "src/markdown/index.ts",
+    pages: "src/pages/index.ts",
   },
   format: ["esm"],
   dts: true,
