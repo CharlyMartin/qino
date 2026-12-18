@@ -102,7 +102,7 @@ The quoted heredoc keeps backticks in the body from running as shell commands.
 
 ## 6. Report
 
-When the PR changes how the website answers Markdown or HTML requests, probe its Cloudflare preview first: `dev-server.sh preview` runs the Worker on your build, and only the preview runs it on the build Workers Builds made, on Cloudflare's network:
+When the PR changes how the website answers Markdown or HTML requests, or what a page shows once its scripts run, probe its Cloudflare preview first: `dev-server.sh preview` runs the Worker on your build, and only the preview runs it on the build Workers Builds made, on Cloudflare's network:
 
 1. Run `apps/website/scripts/preview-url.sh`, which waits for the pushed commit's Workers Builds build and prints its preview URL.
 2. Run `apps/website/scripts/probe-page-markdown.sh <url>` and `apps/website/scripts/check-pages-hydrate.sh <url>`. When the ticket names scanner checks, also run `node apps/website/scripts/scan-agent-readiness.mjs <url> [path...]`.
