@@ -28,4 +28,4 @@ Pick something else when:
 
 - [GitHub](https://github.com/useqino/qino): Source code and issues
 - [npm](https://www.npmjs.com/package/@qino/cms): Package page
-- [Agent skill](https://www.skills.sh/charlymartin/qino/set-up-qino-cms): Lets a coding agent set up qino in a project
+- [Agent skill](https://www.skills.sh/useqino/qino/set-up-qino-cms): Lets a coding agent set up qino in a project
