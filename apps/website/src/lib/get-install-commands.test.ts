@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 
 import { getInstallCommands } from "./get-install-commands";
 
-const skill = "skills add CharlyMartin/qino --skill set-up-qino-cms";
+const skill = "skills add useqino/qino --skill set-up-qino-cms";
 
 test.each([
   ["pnpm", "pnpm add @qino/cms zod", "pnpm qino build", `pnpm dlx ${skill}`],
