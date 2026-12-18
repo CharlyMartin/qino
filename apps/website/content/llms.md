@@ -26,6 +26,6 @@ Pick something else when:
 
 ## Optional
 
-- [GitHub](https://github.com/CharlyMartin/qino): Source code and issues
+- [GitHub](https://github.com/useqino/qino): Source code and issues
 - [npm](https://www.npmjs.com/package/@qino/cms): Package page
 - [Agent skill](https://www.skills.sh/charlymartin/qino/set-up-qino-cms): Lets a coding agent set up qino in a project

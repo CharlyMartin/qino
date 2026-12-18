@@ -38,7 +38,7 @@ test("InstallBox becomes its npm command, install by default", async () => {
 
   expect(markdown).toContain("```sh\nnpm install @qino/cms zod\n```");
   expect(markdown).toContain(
-    "```sh\nnpx skills add CharlyMartin/qino --skill set-up-qino-cms\n```",
+    "```sh\nnpx skills add useqino/qino --skill set-up-qino-cms\n```",
   );
   expect(markdown).not.toContain("<InstallBox");
 });

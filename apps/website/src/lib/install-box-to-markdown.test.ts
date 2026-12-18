@@ -10,10 +10,7 @@ test.each([
   [{}, "npm install @qino/cms zod"],
   [{ command: "install" }, "npm install @qino/cms zod"],
   [{ command: "build" }, "npx qino build"],
-  [
-    { command: "skill" },
-    "npx skills add CharlyMartin/qino --skill set-up-qino-cms",
-  ],
+  [{ command: "skill" }, "npx skills add useqino/qino --skill set-up-qino-cms"],
 ])("turns %j into its npm command", (props, command) => {
   expect(render(props)).toBe(`\`\`\`sh\n${command}\n\`\`\``);
 });

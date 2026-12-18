@@ -1,7 +1,7 @@
 export const packageManagers = ["pnpm", "npm", "bun", "yarn"] as const;
 export type PackageManager = (typeof packageManagers)[number];
 
-const skill = "skills add CharlyMartin/qino --skill set-up-qino-cms";
+const skill = "skills add useqino/qino --skill set-up-qino-cms";
 
 const commands = {
   pnpm: {
