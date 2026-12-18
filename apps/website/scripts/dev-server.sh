@@ -5,7 +5,9 @@
 # through the Cloudflare Worker with `wrangler dev`, as a deploy does, on port
 # 8787 by default. Both wait until the server answers. Its pid and log live in
 # `apps/website/.dev-server/`, so `stop <port>` kills that server only, and
-# `<port>.log` holds its output, request errors included.
+# `<port>.log` holds its output, request errors included. When the server
+# exits before answering, it prints the log's error lines, or its last lines
+# when none says error.
 set -u
 cd "$(dirname "$0")/.." || exit 2
 action=${1:-}
@@ -44,6 +46,9 @@ case $action in
     for _ in $(seq 1 $wait_seconds); do
       if ! kill -0 $pid 2>/dev/null; then
         rm "$pid_file"
+        # Wrangler marks its errors with ✘, and Vite names them, above a stack.
+        { grep -iE -A2 '✘|error' "$log" || tail -5 "$log"; } | head -12 |
+          sed $'s/\e\\[[0-9;]*m//g' >&2
         echo "the server exited: see apps/website/$log" >&2
         exit 1
       fi

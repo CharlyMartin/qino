@@ -6,7 +6,8 @@
 # deploy does. With `--dev`, against a dev server, it skips what only a deploy
 # adds: `Link` and `Vary: Accept` on pages, the homepage's Markdown, and the
 # trailing-slash redirects. It follows other redirects, and exits 1 when an
-# answer differs from the one expected.
+# answer differs from the one expected, or 2 on a usage error or when nothing
+# answers at the URL.
 set -u
 dev=0
 if [ "${1:-}" = --dev ]; then
@@ -18,6 +19,10 @@ if [ $# -ne 1 ]; then
   exit 2
 fi
 base=$1
+if [ "$(curl -s -o /dev/null -w '%{http_code}' "$base/")" = 000 ]; then
+  echo "nothing answers at $base" >&2
+  exit 2
+fi
 failed=0
 # The `Link` the next probes expect, when set.
 want_link=

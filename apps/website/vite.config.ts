@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { cp } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -9,8 +10,9 @@ import { defineConfig } from "vite";
 
 import { site } from "./src/lib/site.ts";
 import { vercelMarkdownRoutes } from "./src/lib/vercel-markdown-routes.ts";
+import { loadMarkdownPrerenderPages } from "./src/server/load-markdown-prerender-pages.ts";
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(async ({ command, mode }) => ({
   server: { port: 3000 },
   resolve: { tsconfigPaths: true },
   ssr: { noExternal: ["@qino/cms"] },
@@ -20,6 +22,13 @@ export default defineConfig(({ mode }) => ({
       pages: [
         // Rendered per request so `?repo=` personalises the HTML; listed here for the sitemap.
         { path: "/contentlayer-exit", prerender: { enabled: false } },
+        // Every page's Markdown, which no link may reach: nothing serves a
+        // Markdown URL the build didn't write (ADR 0003). Read where qino
+        // finds `content/`, in the working directory: knip loads this config
+        // as a build from the repo root, which has none.
+        ...(command == "build" && existsSync("content")
+          ? await loadMarkdownPrerenderPages()
+          : []),
       ],
       prerender: {
         enabled: true,
@@ -36,7 +45,7 @@ export default defineConfig(({ mode }) => ({
           if (!keep) page.sitemap = { exclude: true };
           return keep;
         },
-        // "View Markdown" links get `/docs/<slug>.md` prerendered; they're not pages.
+        // Markdown URLs that links reach are crawled too; they're not pages.
         onSuccess: ({ page }) =>
           page.path.endsWith(".md")
             ? { sitemap: { exclude: true } }
