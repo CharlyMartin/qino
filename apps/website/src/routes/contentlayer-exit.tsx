@@ -56,7 +56,7 @@ function ContentlayerExitPage() {
   const { testimonials, stats } = Route.useLoaderData();
   const { repo: searchRepo } = Route.useSearch();
   // The prerendered HTML is generic: `?repo=` personalises the page once it
-  // has loaded, so the first render matches it.
+  // has loaded, so hydration matches that HTML.
   const [repo, setRepo] = useState<string>();
   useEffect(() => setRepo(searchRepo), [searchRepo]);
 

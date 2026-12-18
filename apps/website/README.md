@@ -20,10 +20,9 @@ Vite runs. Keep `src/routeTree.gen.ts` in version control; Vite regenerates it.
 
 The build prerenders every page, and every page's Markdown, into Nitro's public
 output (`.output/public` locally, `.vercel/output/static` with the Vercel preset):
-Cloudflare renders nothing on request (ADR 0003). `check-static-routes` fails when a
-static route has neither a prerendered file nor a `public/_redirects` line.
-`/contentlayer-exit` is prerendered generic, and its `?repo=` query personalises it
-in the browser. `/migrate-from-contentlayer` redirects to it through `_redirects`.
+Cloudflare renders nothing on request (ADR 0003). `/contentlayer-exit` is
+prerendered generic, and its `?repo=` query personalises it in the browser.
+`/migrate-from-contentlayer` redirects to it through `_redirects`.
 
 The docs tree and compiled MDX are also generated during prerendering using
 TanStack's experimental static-server-functions middleware. Production client

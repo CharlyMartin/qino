@@ -21,7 +21,7 @@ if [ -z "$paths" ]; then
 fi
 
 failed=0
-for path in $paths; do
+while IFS= read -r path; do
   case $path in *'$'*) continue ;; esac
   if [ "$path" = / ]; then
     files=("$public/index.html")
@@ -34,9 +34,10 @@ for path in $paths; do
   for file in "${files[@]}"; do
     if [ -f "$file" ]; then found=1; fi
   done
-  if [ $found = 0 ] && ! grep -qE "^$path[[:space:]]" "$public/_redirects" 2>/dev/null; then
+  # A `_redirects` line's first field is the path it redirects, compared as is.
+  if [ $found = 0 ] && ! awk -v path="$path" '$1 == path { found = 1 } END { exit !found }' "$public/_redirects" 2>/dev/null; then
     echo "$path has no prerendered file and no _redirects line: it needs a server" >&2
     failed=1
   fi
-done
+done <<<"$paths"
 exit $failed
