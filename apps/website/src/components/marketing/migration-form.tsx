@@ -59,6 +59,8 @@ export function MigrationForm({ repo }: MigrationFormProps) {
           required
         />
         <Input
+          // A repo that arrives after the first render refills the field.
+          key={repo}
           name="repository"
           aria-label="GitHub repository"
           placeholder="GitHub repository, e.g. acme/website"

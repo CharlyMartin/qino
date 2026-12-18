@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { AboutSection } from "@/components/marketing/about-section";
 import { FaqSection } from "@/components/marketing/faq-section";
@@ -53,7 +54,11 @@ export const Route = createFileRoute("/contentlayer-exit")({
 
 function ContentlayerExitPage() {
   const { testimonials, stats } = Route.useLoaderData();
-  const { repo } = Route.useSearch();
+  const { repo: searchRepo } = Route.useSearch();
+  // The prerendered HTML is generic: `?repo=` personalises the page once it
+  // has loaded, so hydration matches that HTML.
+  const [repo, setRepo] = useState<string>();
+  useEffect(() => setRepo(searchRepo), [searchRepo]);
 
   return (
     <>
