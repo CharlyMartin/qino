@@ -33,10 +33,9 @@ than compiling MDX through a server-function request. Deploy these assets alongs
 the HTML; Nitro includes them in Vercel's static output. Keep the Start server
 runtime for redirects and requests that are not prerendered.
 
-Use `vite preview` for local production checks. When self-hosting the Node output,
-serve `.output/public` through a static file server alongside the Start runtime:
-Nitro's generated asset manifest does not include the HTML and JSON created by
-Start's later prerender step.
+`pnpm --filter website preview` runs `wrangler dev` for local production checks:
+it serves `.output/public` through the Cloudflare Worker in `src/worker`, which
+negotiates Markdown on pages with page Markdown (ADR 0003). Build first.
 
 Links preload on intent (hover, focus, or touch). Docs loader results stay fresh
 while retained in the router's cache, using its default retention period. Content

@@ -1,0 +1,4 @@
+# Workers Static Assets reads this file. Vite's assets have content hashes in
+# their names, so they never change at a URL.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

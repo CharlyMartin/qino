@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Checks how the site answers Markdown and HTML requests, against a deploy:
 # `apps/website/scripts/probe-page-markdown.sh https://<preview>.vercel.app`.
-# With `--dev`, against a dev server, it skips what only Vercel's routes add:
-# `Link` and `Vary: Accept` on pages, and the homepage's Markdown. It follows
-# redirects, and exits 1 when an answer differs from the one expected.
+# `pnpm --filter website preview` serves the build through the Worker, as a
+# deploy does. With `--dev`, against a dev server, it skips what only a deploy
+# adds: `Link` and `Vary: Accept` on pages, the homepage's Markdown, and the
+# trailing-slash redirects. It follows other redirects, and exits 1 when an
+# answer differs from the one expected.
 set -u
 dev=0
 if [ "${1:-}" = --dev ]; then
@@ -96,6 +98,23 @@ expect_body() {
   fi
 }
 
+# expect_redirect <path> <location>: a redirect, not followed, to the
+# location on the same origin.
+expect_redirect() {
+  local path=$1 location=$2
+  local got code to
+  got=$(curl -s -o /dev/null -w '%{http_code}|%{redirect_url}' "$base$path")
+  code=${got%%|*}
+  to=${got#*|}
+  local line="GET $path redirects to $location"
+  if [[ $code == 30[1278] && $to == "$base$location" ]]; then
+    echo "ok   $line"
+  else
+    echo "FAIL $line; got $code ${to:-without a Location}"
+    failed=1
+  fi
+}
+
 # expect_frontmatter <path> <page path> [accept]: the answer opens with a
 # frontmatter block whose canonical URL is the page's.
 expect_frontmatter() {
@@ -131,8 +150,8 @@ for path in /docs/guide/cli /docs/guide /blog/why-another-cms /docs /blog; do
 done
 want_link=
 
-# The homepage's Markdown is the prerendered `/index.md`, which only
-# Vercel's routes serve at `/`.
+# The homepage's Markdown is the prerendered `/index.md`, which only the
+# deploy serves at `/`.
 if [ $dev = 0 ]; then
   expect_link '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"'
   probe 200 markdown GET / "text/markdown"
@@ -168,6 +187,12 @@ expect_body /docs/llms.txt starts $'# Docs\n'
 expect_body /blog/llms.txt starts $'# Blog\n'
 expect_body /llms.txt contains "- [Docs]($site/docs/llms.txt)"
 expect_body /llms.txt contains "- [Blog]($site/blog/llms.txt)"
+
+# A page's trailing-slash form redirects to its canonical URL, on a deploy.
+if [ $dev = 0 ]; then
+  expect_redirect /docs/ /docs
+  expect_redirect /docs/guide/cli/ /docs/guide/cli
+fi
 
 # Unknown paths get the Markdown 404 when they want Markdown, and the HTML
 # one otherwise.
