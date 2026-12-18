@@ -14,24 +14,33 @@ export async function handleRequest(request: Request, assets: Assets) {
     url.pathname = url.pathname.replace(/\/+$/, "");
     return Response.redirect(url, 307);
   }
-
-  const page = getPageMarkdownLink(url.pathname);
-  if (!page) {
-    const asset = await assets.fetch(request);
-    if (asset.status != 404) return asset;
-    return (await negotiateMarkdown(request, async () => null)) ?? asset;
+  if (request.method != "GET" && request.method != "HEAD") {
+    return assets.fetch(request);
   }
 
-  const markdown = await negotiateMarkdown(request, async () => {
-    const file = await assets.fetch(
-      new URL(page.markdownUrl, request.url).href,
-    );
-    return file.ok ? file.text() : null;
-  });
-  const answer = markdown ?? (await assets.fetch(request));
+  const page = getPageMarkdownLink(url.pathname);
+  // Non-null when the request wants Markdown, whatever its loader returns.
+  const wantsMarkdown = await negotiateMarkdown(request, async () => "");
+
+  let answer: Response;
+  if (page && wantsMarkdown) {
+    // The Markdown file's own response, with its caching headers and length.
+    const markdownUrl = new URL(page.markdownUrl, url);
+    const file = await assets.fetch(new Request(markdownUrl, request));
+    answer = file.ok
+      ? file
+      : ((await negotiateMarkdown(request, async () => null)) ?? file);
+  } else {
+    answer = await assets.fetch(request);
+    if (answer.status == 404 && wantsMarkdown) {
+      answer = (await negotiateMarkdown(request, async () => null)) ?? answer;
+    }
+  }
+  // A page's answer, and a 404, depend on Accept. Other files don't.
+  if (!page && answer.status != 404) return answer;
 
   const response = new Response(answer.body, answer);
   response.headers.set("Vary", "Accept");
-  response.headers.set("Link", page.link);
+  if (page && answer.ok) response.headers.set("Link", page.link);
   return response;
 }

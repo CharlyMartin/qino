@@ -1,16 +1,18 @@
-// The pages with page Markdown: a path pattern, with or without a trailing
-// slash, the Markdown URL it fills, and any other links the page sends.
-const pages = [
+type Page = { path: RegExp; markdownUrl: string; links?: Array<string> };
+
+// The pages with page Markdown: a path pattern, the Markdown URL it fills, and
+// any other links the page sends. A trailing-slash form isn't a page: the
+// static assets redirect it to the page.
+const pages: Array<Page> = [
   {
     path: /^\/$/,
     markdownUrl: "/index.md",
     links: ['</llms.txt>; rel="describedby"'],
   },
-  { path: /^\/(docs|blog)\/?$/, markdownUrl: "/$1.md", links: [] },
+  { path: /^\/(docs|blog)$/, markdownUrl: "/$1.md" },
   {
-    path: /^\/(docs|blog)\/([\w-]+(?:\/[\w-]+)*)\/?$/,
+    path: /^\/(docs|blog)\/([\w-]+(?:\/[\w-]+)*)$/,
     markdownUrl: "/$1/$2.md",
-    links: [],
   },
 ];
 
@@ -19,16 +21,12 @@ const pages = [
  * path without page Markdown.
  */
 export function getPageMarkdownLink(pathname: string) {
-  for (const { path, markdownUrl, links } of pages) {
-    const match = path.exec(pathname);
-    if (!match) continue;
-    const url = markdownUrl.replace(/\$(\d)/g, (_, group) => match[group]);
-    return {
-      markdownUrl: url,
-      link: [`<${url}>; rel="alternate"; type="text/markdown"`, ...links].join(
-        ", ",
-      ),
-    };
-  }
-  return undefined;
+  const page = pages.find(({ path }) => path.test(pathname));
+  if (!page) return undefined;
+  const markdownUrl = pathname.replace(page.path, page.markdownUrl);
+  const links = [
+    `<${markdownUrl}>; rel="alternate"; type="text/markdown"`,
+    ...(page.links ?? []),
+  ];
+  return { markdownUrl, link: links.join(", ") };
 }
