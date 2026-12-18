@@ -47,6 +47,11 @@ export default defineConfig(({ mode }) => ({
     mode != "test" &&
       nitro({
         compatibilityDate: "2026-09-20",
+        // Prerender on Node, whatever host builds the site (ADR 0003). Workers
+        // Builds sets WORKERS_CI, which outside Turbo's strict env would pick
+        // Nitro's Cloudflare preset, and that prerenders in workerd, where
+        // qino can't read content.
+        preset: process.env.VERCEL ? "vercel" : "node-server",
         // Nitro places them ahead of Vercel's filesystem handler.
         vercel: { config: { version: 3, routes: vercelMarkdownRoutes } },
         modules: [
