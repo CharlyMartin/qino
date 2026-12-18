@@ -107,12 +107,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CharlyMartin/qino.git",
+    "url": "git+https://github.com/useqino/qino.git",
     "directory": "packages/tooling"
   },
   "homepage": "https://www.qino.works",
   "bugs": {
-    "url": "https://github.com/CharlyMartin/qino/issues"
+    "url": "https://github.com/useqino/qino/issues"
   },
   "keywords": [
     "cms",
