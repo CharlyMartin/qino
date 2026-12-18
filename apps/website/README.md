@@ -105,6 +105,7 @@ apps/website/scripts/probe-page-markdown.sh --dev http://localhost:3000    # aga
 apps/website/scripts/dev-server.sh preview                                  # after a build: the Worker on :8787; `stop 8787` ends it
 apps/website/scripts/dump-dom.sh <url>                                     # the DOM after scripts run; console messages on stderr
 apps/website/scripts/probe-page-markdown.sh http://localhost:8787          # against the Worker, as on a deploy
+apps/website/scripts/check-pages-hydrate.sh http://localhost:8787          # each kind of page still works once its scripts run
 apps/website/scripts/preview-url.sh                                         # waits for HEAD's Cloudflare preview, prints its URL
 apps/website/scripts/probe-page-markdown.sh <preview-url>                  # against a deploy
 node apps/website/scripts/scan-agent-readiness.mjs <preview-url> /docs/guide/cli   # the three scanners' content checks
