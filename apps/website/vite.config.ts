@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { cp } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -9,6 +10,7 @@ import { defineConfig } from "vite";
 
 import { site } from "./src/lib/site.ts";
 import { vercelMarkdownRoutes } from "./src/lib/vercel-markdown-routes.ts";
+import { loadMarkdownPrerenderPages } from "./src/server/load-markdown-prerender-pages.ts";
 
 export default defineConfig(async ({ command, mode }) => ({
   server: { port: 3000 },
@@ -21,11 +23,11 @@ export default defineConfig(async ({ command, mode }) => ({
         // Rendered per request so `?repo=` personalises the HTML; listed here for the sitemap.
         { path: "/contentlayer-exit", prerender: { enabled: false } },
         // Every page's Markdown, which no link may reach: nothing serves a
-        // Markdown URL the build didn't write (ADR 0003). qino reads `content/`
-        // from the working directory, which is this folder in a build; knip
-        // loads this config as a build from the repo root.
-        ...(command == "build" && process.cwd() == import.meta.dirname
-          ? await readMarkdownPages()
+        // Markdown URL the build didn't write (ADR 0003). Read where qino
+        // finds `content/`, in the working directory: knip loads this config
+        // as a build from the repo root, which has none.
+        ...(command == "build" && existsSync("content")
+          ? await loadMarkdownPrerenderPages()
           : []),
       ],
       prerender: {
@@ -77,16 +79,3 @@ export default defineConfig(async ({ command, mode }) => ({
     viteReact(),
   ],
 }));
-
-async function readMarkdownPages() {
-  // jiti, as `qino build` does: Node can't load `@qino/cms`, which resolves
-  // to its TypeScript source in this workspace.
-  const { createJiti } = await import("jiti");
-  const { getMarkdownPaths } = await createJiti(import.meta.url).import<
-    typeof import("./src/server/get-markdown-paths.ts")
-  >("./src/server/get-markdown-paths.ts");
-  return (await getMarkdownPaths()).map((path) => ({
-    path,
-    sitemap: { exclude: true },
-  }));
-}
