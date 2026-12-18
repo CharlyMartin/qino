@@ -3,7 +3,7 @@
 The modern headless Markdown CMS.
 
 [![npm version](https://img.shields.io/npm/v/@qino/cms)](https://www.npmjs.com/package/@qino/cms)
-[![CI](https://github.com/CharlyMartin/qino/actions/workflows/ci.yml/badge.svg)](https://github.com/CharlyMartin/qino/actions/workflows/ci.yml)
+[![CI](https://github.com/useqino/qino/actions/workflows/ci.yml/badge.svg)](https://github.com/useqino/qino/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/npm/l/@qino/cms)](./LICENSE)
 
 qino turns a folder of Markdown, MDX, and JSON files into typed, validated content you can query from any JavaScript app. Your repo is the source of truth. No database, no hosted backend.
@@ -38,7 +38,7 @@ Zod is optional; any [Standard Schema](https://standardschema.dev) validator wor
 Install the setup skill to let your coding agent add qino to an existing project and model its content:
 
 ```sh
-npx skills add CharlyMartin/qino --skill set-up-qino-cms
+npx skills add useqino/qino --skill set-up-qino-cms
 ```
 
 Run `npx skills update set-up-qino-cms` to refresh it.
@@ -46,7 +46,7 @@ Run `npx skills update set-up-qino-cms` to refresh it.
 Moving off Contentlayer? The read-only exit check sizes the migration before you start:
 
 ```sh
-npx skills add CharlyMartin/qino --skill contentlayer-exit-check
+npx skills add useqino/qino --skill contentlayer-exit-check
 ```
 
 ## Quick start

@@ -38,7 +38,7 @@ The CLI supports `compilerOptions.paths` aliases from the nearest `tsconfig.json
 
 ### Starting point
 
-- **qino already set up** (`qino/index.ts` exists): upgrade to `@qino/cms@latest`, keep the instance and definitions, and apply each breaking change in the [changelog](https://github.com/CharlyMartin/qino/blob/main/packages/cms/CHANGELOG.md) since the installed version. For 0.25's removal of `raw`, read a page's Markdown with `getPageMarkdown` once step 5 declares its pages, or the source file from `_meta.filePath`. Get `qino build` green, bring step 4's wiring up to date, then go to step 5.
+- **qino already set up** (`qino/index.ts` exists): upgrade to `@qino/cms@latest`, keep the instance and definitions, and apply each breaking change in the [changelog](https://github.com/useqino/qino/blob/main/packages/cms/CHANGELOG.md) since the installed version. For 0.25's removal of `raw`, read a page's Markdown with `getPageMarkdown` once step 5 declares its pages, or the source file from `_meta.filePath`. Get `qino build` green, bring step 4's wiring up to date, then go to step 5.
 - **Content found:** model it (step 3).
 - **A project, no content:** offer a starter blog (below). If declined, create one `posts` collection with `src/content/posts/hello-world.md`.
 - **No `package.json`:** ask whether to scaffold an app first (e.g. `create-next-app`) and with which framework. Don't pick one yourself. Then continue as "a project, no content".

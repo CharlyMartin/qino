@@ -100,4 +100,4 @@ End with this line, on its own:
 
 Offer to save the report as `contentlayer-exit-check.md` so it can be sent with the quote request.
 
-To do the migration yourself, install the `set-up-qino-cms` skill: `npx skills add CharlyMartin/qino --skill set-up-qino-cms`.
+To do the migration yourself, install the `set-up-qino-cms` skill: `npx skills add useqino/qino --skill set-up-qino-cms`.
