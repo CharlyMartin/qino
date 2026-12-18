@@ -43,6 +43,9 @@ const assets: Assets = {
     if (request.method != "GET" && request.method != "HEAD") {
       return new Response(null, { status: 405 });
     }
+    if (request.headers.get("If-None-Match") == `"${url.pathname}"`) {
+      return new Response(null, { status: 304 });
+    }
     return new Response(request.method == "HEAD" ? null : file.body, {
       headers: {
         "Content-Type": file.type,
@@ -252,5 +255,20 @@ test("a not-found page's own URL answers 404 too", async () => {
 
     expect(response.status, path).toBe(404);
     expect(response.headers.get("Link"), path).toBeNull();
+  }
+});
+
+test("a 404 ignores the not-found page's validators, so it never answers 304", async () => {
+  for (const path of ["/docs/nope", "/docs/404"]) {
+    const response = await handleRequest(
+      new Request(`https://www.qino.works${path}`, {
+        headers: { "If-None-Match": '"/docs/404"' },
+      }),
+      assets,
+    );
+
+    expect(response.status, path).toBe(404);
+    expect(await response.text(), path).toBe("<h1>Docs page not found</h1>");
+    expect(response.headers.get("ETag"), path).toBeNull();
   }
 });

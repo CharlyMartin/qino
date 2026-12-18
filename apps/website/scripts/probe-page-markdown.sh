@@ -99,7 +99,7 @@ expect_body() {
   if [ $ok = 1 ]; then
     echo "ok   $line"
   else
-    echo "FAIL $line; got $code: ${body:0:160}"
+    echo "FAIL $line; expected $status, got $code: ${body:0:160}"
     failed=1
   fi
 }

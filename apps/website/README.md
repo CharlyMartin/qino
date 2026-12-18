@@ -33,7 +33,8 @@ runtime for redirects and requests that are not prerendered.
 
 `pnpm --filter website preview` runs `wrangler dev` for local production checks:
 it serves `.output/public` through the Cloudflare Worker in `src/worker`, which
-negotiates Markdown on pages with page Markdown (ADR 0003). Build first.
+negotiates Markdown on pages with page Markdown (ADR 0003), and answers an
+unknown path with the nearest not-found page and a 404. Build first.
 
 Links preload on intent (hover, focus, or touch). Docs loader results stay fresh
 while retained in the router's cache, using its default retention period. Content
@@ -43,10 +44,13 @@ so revisiting a page refreshes its content. Content edits do not trigger automat
 hot reload. Internal documentation links in MDX use the router and intent
 preloading; external links, downloads, and heading anchors use native links.
 Unknown docs slugs are checked
-against the docs tree and display the existing not-found page. Missing static
-assets for known pages are deployment errors, with no runtime compilation fallback.
-The error screen offers a full-page reload to recover from a failed request or
-pick up a newer deployment. Other unknown URLs show a site-wide not-found page.
+against the docs tree, and unknown post slugs against the posts' slugs, before
+any server function runs, and display the docs' or the blog's not-found page.
+Missing static assets for known pages are deployment errors, with no runtime
+compilation fallback. The error screen offers a full-page reload to recover from
+a failed request or pick up a newer deployment. Other unknown URLs show a
+site-wide not-found page. The build prerenders all three as `404.html` files
+(`src/lib/not-found-pages.ts`).
 
 SEO and LLM endpoints:
 
