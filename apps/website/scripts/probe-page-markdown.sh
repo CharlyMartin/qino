@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Checks how the site answers Markdown and HTML requests, against a deploy:
-# `apps/website/scripts/probe-page-markdown.sh https://<preview>.vercel.app`.
+# `apps/website/scripts/probe-page-markdown.sh <url>`, such as the preview URL
+# `preview-url.sh` prints.
 # `pnpm --filter website preview` serves the build through the Worker, as a
 # deploy does. With `--dev`, against a dev server, it skips what only a deploy
 # adds: `Link` and `Vary: Accept` on pages, the homepage's Markdown, and the

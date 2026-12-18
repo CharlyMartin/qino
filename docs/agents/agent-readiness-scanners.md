@@ -1,6 +1,6 @@
 # Agent-readiness scanners
 
-How to run the three scanners that check whether a site serves agents well, from a shell. isitagentready's and acceptmarkdown's web pages render with JavaScript, so fetching one returns no results; call their APIs instead. Replace `<url>` with the deployment to check, such as the Vercel preview URL that `apps/website/scripts/preview-url.sh` prints, and `<domain>` with its host.
+How to run the three scanners that check whether a site serves agents well, from a shell. isitagentready's and acceptmarkdown's web pages render with JavaScript, so fetching one returns no results; call their APIs instead. Replace `<url>` with the deployment to check, such as the Cloudflare preview URL that `apps/website/scripts/preview-url.sh` prints, and `<domain>` with its host.
 
 `node apps/website/scripts/scan-agent-readiness.mjs <url> [path...]` runs all three and prints one line per content check. Reach for the commands below when you need a check it doesn't print, or a check's evidence.
 
@@ -18,7 +18,7 @@ The content checks are `linkHeaders` (under `discoverability`) and `markdownNego
 
 ## is-agentic.com
 
-The CLI scans a domain only when it has no completed report yet, and otherwise returns that report. So scan a deployment's own URL, such as `<project>-<hash>.vercel.app`, rather than a branch alias that earlier scans already cover. The report is fresh when its `scanned_at` is later than the deployment:
+The CLI scans a domain only when it has no completed report yet, and otherwise returns that report. So scan a deployment's own URL, `<deployment id>-qino-website.<subdomain>.workers.dev`, rather than the branch's preview URL, which earlier scans already cover. `preview-url.sh` prints the deployment's URL once the commit is its PR's latest, and Cloudflare's comment on the PR links it under **Deployment**. The report is fresh when its `scanned_at` is later than the deployment:
 
 ```sh
 npx is-agentic <domain> --json
@@ -34,7 +34,7 @@ On a preview deploy, three things skew the report:
 
 - **Sampling:** the preview's sitemap lists the production URLs, so the scan samples no inner page, and checks such as `content-no-js` pass on the homepage alone. Their `details` say so.
 - **Links:** links built on `siteUrl` point at production. Checks that follow them fail or warn for files the preview serves and production doesn't yet. `llms-txt-links-resolve` reports such links as not resolving, and `markdown-link-alternate` as answering HTML. Both pass once production serves the files, and their `details` name the production URLs.
-- **Search:** a preview isn't indexed, and Vercel sends it `X-Robots-Tag: noindex`, so `noindex-directives` and `agentic-search-specific` fail, and `brand-search-accuracy` never finds the host, though its `details` still name the terms it searched. `public-api` fails on previews too, for a reason its `details` don't give. Read these four checks' statuses on production's report.
+- **Search:** a preview isn't indexed, and Cloudflare sends it `X-Robots-Tag: noindex`, so `noindex-directives` and `agentic-search-specific` fail, and `brand-search-accuracy` never finds the host, though its `details` still name the terms it searched. `public-api` fails on previews too, for a reason its `details` don't give. Read these four checks' statuses on production's report.
 
 ## acceptmarkdown.com
 

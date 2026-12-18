@@ -36,7 +36,7 @@
         "public/docs/llms.txt",
         "public/blog/llms.txt"
       ],
-      "env": ["NITRO_PRESET", "VERCEL"],
+      "env": ["VERCEL"],
       "passThroughEnv": ["GITHUB_TOKEN"]
     },
     "check-types": {

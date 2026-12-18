@@ -81,7 +81,7 @@ Rate the **change**, not the package. `unified` parses every entry, but a bump i
 | `medium` | A used API changed behavior: parsed entries from `@qino/cms`, the website's rendered pages, or `dist/` |
 | `high`   | A breaking change hits an API qino uses, or a security fix in a code path qino uses                    |
 
-CI runs `pnpm install --frozen-lockfile`, then the root `pnpm check`, on every PR. Its `pnpm build` runs `qino build` and builds the website and the example, and its `check-dist` runs `publint` and `attw` and imports `dist/`. Vercel deploys a preview of the website. Raise the risk only for CI's **blind spots**:
+CI runs `pnpm install --frozen-lockfile`, then the root `pnpm check`, on every PR. Its `pnpm build` runs `qino build` and builds the website and the example, and its `check-dist` runs `publint` and `attw` and imports `dist/`. Workers Builds deploys a preview of the website, linked in Cloudflare's PR comment. Raise the risk only for CI's **blind spots**:
 
 - Different output for the same content: parsed Markdown/MDX, frontmatter values, glob matches, image metadata
 - What visitors see on the website: highlighting, headings, links, styles
@@ -100,7 +100,7 @@ Done when every PR touching `packages/*` has a changeset decision.
 
 ## 7. Choose the checks and the verdict
 
-A check is a manual step that covers a blind spot from step 5. Each names the package, a concrete action, and where: a website route (`/docs/…`, `/blog/…`) on the Vercel preview from the PR comments, or a command.
+A check is a manual step that covers a blind spot from step 5. Each names the package, a concrete action, and where: a website route (`/docs/…`, `/blog/…`) on the Cloudflare preview from the PR comment, or a command.
 
 - "Open a docs page with a TypeScript code block, confirm highlighting kept its colors", where: `/docs/concepts/collections` on the preview
 - "Run `pnpm format:check`, confirm no Markdown file is reformatted", where: repo root
