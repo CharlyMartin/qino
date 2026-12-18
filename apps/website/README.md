@@ -18,13 +18,12 @@ Use the workspace commands so qino resolves its content and config relative to
 `apps/website`. The website build validates content and generates qino types before
 Vite runs. Keep `src/routeTree.gen.ts` in version control; Vite regenerates it.
 
-The build prerenders `/` and every documentation page into Nitro's public output
-(`.output/public` locally, `.vercel/output/static` with the Vercel preset).
-`/docs` redirects to the first top-level documentation node and is excluded from
-prerendering. The crawler starts at `/docs/guide`; update that seed in
-`vite.config.ts` if the guide is renamed or removed.
-`/migrate-from-contentlayer` is rendered per request instead, so its `?repo=`
-query personalises the HTML; it stays in the sitemap through `pages`.
+The build prerenders every page, and every page's Markdown, into Nitro's public
+output (`.output/public` locally, `.vercel/output/static` with the Vercel preset):
+Cloudflare renders nothing on request (ADR 0003). `check-static-routes` fails when a
+static route has neither a prerendered file nor a `public/_redirects` line.
+`/contentlayer-exit` is prerendered generic, and its `?repo=` query personalises it
+in the browser. `/migrate-from-contentlayer` redirects to it through `_redirects`.
 
 The docs tree and compiled MDX are also generated during prerendering using
 TanStack's experimental static-server-functions middleware. Production client
@@ -91,6 +90,7 @@ Checks:
 pnpm --filter website check-types
 pnpm --filter website test
 pnpm --filter website check-client-bundle    # after a build: qino stays out of the browser's assets
+pnpm --filter website check-static-routes    # after a build: every static route has a prerendered file or a redirect
 pnpm biome check .
 ```
 

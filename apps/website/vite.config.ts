@@ -20,8 +20,6 @@ export default defineConfig(async ({ command, mode }) => ({
     tailwindcss(),
     tanstackStart({
       pages: [
-        // Rendered per request so `?repo=` personalises the HTML; listed here for the sitemap.
-        { path: "/contentlayer-exit", prerender: { enabled: false } },
         // Every page's Markdown, which no link may reach: nothing serves a
         // Markdown URL the build didn't write (ADR 0003). Read where qino
         // finds `content/`, in the working directory: knip loads this config
