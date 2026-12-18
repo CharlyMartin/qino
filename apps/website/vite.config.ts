@@ -1,6 +1,4 @@
 import { existsSync } from "node:fs";
-import { cp } from "node:fs/promises";
-import { join } from "node:path";
 
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -10,7 +8,6 @@ import { defineConfig } from "vite";
 
 import { notFoundPages } from "./src/lib/not-found-pages.ts";
 import { site } from "./src/lib/site.ts";
-import { vercelMarkdownRoutes } from "./src/lib/vercel-markdown-routes.ts";
 import { loadMarkdownPrerenderPages } from "./src/server/load-markdown-prerender-pages.ts";
 
 const notFoundRoutes = notFoundPages.map((page) => `${page}.html`);
@@ -53,6 +50,18 @@ export default defineConfig(async ({ command, mode }) => ({
             : undefined,
       },
       sitemap: { enabled: true, host: site.url },
+      // A route's not-found component ships in its main chunk, not a lazy one:
+      // a prerendered not-found page would otherwise suspend while hydrating
+      // when its chunk loads late, and no longer match the HTML.
+      router: {
+        codeSplittingOptions: {
+          defaultBehavior: [
+            ["component"],
+            ["pendingComponent"],
+            ["errorComponent"],
+          ],
+        },
+      },
     }),
     mode != "test" &&
       nitro({
@@ -61,9 +70,7 @@ export default defineConfig(async ({ command, mode }) => ({
         // Builds sets WORKERS_CI, which outside Turbo's strict env would pick
         // Nitro's Cloudflare preset, and that prerenders in workerd, where
         // qino can't read content.
-        preset: process.env.VERCEL ? "vercel" : "node-server",
-        // Nitro places them ahead of Vercel's filesystem handler.
-        vercel: { config: { version: 3, routes: vercelMarkdownRoutes } },
+        preset: "node-server",
         // The not-found pages, written to `404.html` files the Worker serves.
         // Start's prerenderer throws on a 404, so Nitro's writes them.
         prerender: { routes: notFoundRoutes },
@@ -77,16 +84,6 @@ export default defineConfig(async ({ command, mode }) => ({
               )
                 route.error = undefined;
             });
-          },
-          (nitro) => {
-            // qino needs the content files in the deployed server's working directory.
-            nitro.hooks.hook("compiled", () =>
-              cp(
-                join(nitro.options.rootDir, "content"),
-                join(nitro.options.output.serverDir, "content"),
-                { recursive: true },
-              ),
-            );
           },
         ],
       }),
