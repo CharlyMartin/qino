@@ -33,10 +33,9 @@ than compiling MDX through a server-function request. Deploy these assets alongs
 the HTML; Nitro includes them in Vercel's static output. Keep the Start server
 runtime for redirects and requests that are not prerendered.
 
-Use `vite preview` for local production checks. When self-hosting the Node output,
-serve `.output/public` through a static file server alongside the Start runtime:
-Nitro's generated asset manifest does not include the HTML and JSON created by
-Start's later prerender step.
+`pnpm --filter website preview` runs `wrangler dev` for local production checks:
+it serves `.output/public` through the Cloudflare Worker in `src/worker`, which
+negotiates Markdown on pages with page Markdown (ADR 0003). Build first.
 
 Links preload on intent (hover, focus, or touch). Docs loader results stay fresh
 while retained in the router's cache, using its default retention period. Content
@@ -100,6 +99,8 @@ Against a server, from the repository root:
 ```sh
 apps/website/scripts/dev-server.sh start 3000                               # background dev server; `stop` ends it
 apps/website/scripts/probe-page-markdown.sh --dev http://localhost:3000    # against that dev server
+apps/website/scripts/dev-server.sh preview                                  # after a build: the Worker on :8787; `stop 8787` ends it
+apps/website/scripts/probe-page-markdown.sh http://localhost:8787          # against the Worker, as on a deploy
 apps/website/scripts/preview-url.sh                                         # waits for HEAD's Vercel preview, prints its URL
 apps/website/scripts/probe-page-markdown.sh <preview-url>                  # against a deploy
 node apps/website/scripts/scan-agent-readiness.mjs <preview-url> /docs/guide/cli   # the three scanners' content checks

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qino-website",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-08",
+  "observability": { "enabled": true },
+  "assets": {
+    // The build's prerendered pages, Markdown URLs and assets.
+    "directory": ".output/public",
+    "binding": "ASSETS",
+    // The build writes `docs/index.html`: serve it at `/docs`, the canonical
+    // URL, and redirect `/docs/` there.
+    "html_handling": "drop-trailing-slash",
+    // Pages with page Markdown negotiate it in the Worker. Their Markdown URLs
+    // run it too: a path `run_worker_first` excludes with `!` never reaches the
+    // Worker, even when no file matches, so it couldn't answer the Markdown 404.
+    "run_worker_first": ["/", "/docs", "/docs/*", "/blog", "/blog/*"]
+  }
+}

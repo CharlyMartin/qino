@@ -7,7 +7,7 @@
     "prebuild": "qino build",
     "build": "vite build",
     "check-client-bundle": "bash scripts/check-client-bundle.sh",
-    "preview": "vite preview",
+    "preview": "wrangler dev",
     "check-types": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -49,6 +49,7 @@
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "8.4.2",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
   }
 }
