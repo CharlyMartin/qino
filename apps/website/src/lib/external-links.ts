@@ -4,7 +4,7 @@ export const externalLinks = {
   changelog:
     "https://github.com/useqino/qino/blob/main/packages/cms/CHANGELOG.md",
   npm: "https://www.npmjs.com/package/@qino/cms",
-  skill: "https://www.skills.sh/charlymartin/qino/set-up-qino-cms",
+  skill: "https://www.skills.sh/useqino/qino/set-up-qino-cms",
   skillFile:
     "https://raw.githubusercontent.com/useqino/qino/main/skills/set-up-qino-cms/SKILL.md",
 } as const;
