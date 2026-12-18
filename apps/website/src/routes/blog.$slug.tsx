@@ -12,6 +12,7 @@ import { mdxComponents } from "../components/docs/mdx-components";
 import { ButtonLink } from "../components/marketing/button-link";
 import { Text } from "../components/marketing/text";
 import { Title } from "../components/marketing/title";
+import { assertPostSlug } from "../lib/assert-post-slug";
 import { getPageHead } from "../lib/get-page-head";
 import { site } from "../lib/site";
 import { toEntrySlug } from "../lib/to-entry-slug";
@@ -23,7 +24,14 @@ const notFoundMeta = [
 ];
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => getPost({ data: params.slug }),
+  loader: async ({ params, parentMatchPromise }) => {
+    // An unknown slug is found here, before `getPost`: on a static deploy, its
+    // cache only holds the posts that exist, as the docs tree does for pages.
+    const { loaderData: slugs } = await parentMatchPromise;
+    assertPostSlug(slugs, params.slug);
+
+    return getPost({ data: params.slug });
+  },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: notFoundMeta };
 

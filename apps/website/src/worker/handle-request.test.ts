@@ -17,6 +17,15 @@ const files: Record<string, StaticFile> = {
   "/blog/hello": { body: "<h1>Hello</h1>", type: "text/html; charset=utf-8" },
   "/blog/hello.md": { body: "# Hello\n", type: "text/markdown; charset=utf-8" },
   "/cloud": { body: "<h1>Cloud</h1>", type: "text/html; charset=utf-8" },
+  "/404": { body: "<h1>Page not found</h1>", type: "text/html; charset=utf-8" },
+  "/docs/404": {
+    body: "<h1>Docs page not found</h1>",
+    type: "text/html; charset=utf-8",
+  },
+  "/blog/404": {
+    body: "<h1>Post not found</h1>",
+    type: "text/html; charset=utf-8",
+  },
 };
 
 // Serves `files` by path, as Workers Static Assets serves the build's output
@@ -33,6 +42,9 @@ const assets: Assets = {
     if (!file) return new Response("Not found", { status: 404 });
     if (request.method != "GET" && request.method != "HEAD") {
       return new Response(null, { status: 405 });
+    }
+    if (request.headers.get("If-None-Match") == `"${url.pathname}"`) {
+      return new Response(null, { status: 304 });
     }
     return new Response(request.method == "HEAD" ? null : file.body, {
       headers: {
@@ -207,4 +219,56 @@ test("a request that isn't GET or HEAD isn't negotiated", async () => {
   const response = await get("/docs/guide/cli", "text/markdown", "POST");
 
   expect(response.status).toBe(405);
+});
+
+test("an unknown path answers 404 with the nearest not-found page", async () => {
+  const cases = [
+    ["/docs/nope", "<h1>Docs page not found</h1>"],
+    ["/docs/a/b/nope", "<h1>Docs page not found</h1>"],
+    ["/blog/nope", "<h1>Post not found</h1>"],
+    ["/nope", "<h1>Page not found</h1>"],
+    ["/docsy/nope", "<h1>Page not found</h1>"],
+  ];
+
+  for (const [path, body] of cases) {
+    const response = await get(path, "text/html,*/*;q=0.8");
+
+    expect(response.status, path).toBe(404);
+    expect(response.headers.get("Content-Type"), path).toBe(
+      "text/html; charset=utf-8",
+    );
+    expect(response.headers.get("Vary"), path).toBe("Accept");
+    expect(await response.text(), path).toBe(body);
+  }
+});
+
+test("a HEAD request for an unknown path answers 404 without a body", async () => {
+  const response = await get("/docs/nope", undefined, "HEAD");
+
+  expect(response.status).toBe(404);
+  expect(await response.text()).toBe("");
+});
+
+test("a not-found page's own URL answers 404 too", async () => {
+  for (const path of ["/404", "/docs/404", "/blog/404"]) {
+    const response = await get(path, "text/html,*/*;q=0.8");
+
+    expect(response.status, path).toBe(404);
+    expect(response.headers.get("Link"), path).toBeNull();
+  }
+});
+
+test("a 404 ignores the not-found page's validators, so it never answers 304", async () => {
+  for (const path of ["/docs/nope", "/docs/404"]) {
+    const response = await handleRequest(
+      new Request(`https://www.qino.works${path}`, {
+        headers: { "If-None-Match": '"/docs/404"' },
+      }),
+      assets,
+    );
+
+    expect(response.status, path).toBe(404);
+    expect(await response.text(), path).toBe("<h1>Docs page not found</h1>");
+    expect(response.headers.get("ETag"), path).toBeNull();
+  }
 });

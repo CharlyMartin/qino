@@ -1,12 +1,18 @@
 import { negotiateMarkdown } from "@qino/cms";
 
+import { notFoundPages } from "../lib/not-found-pages";
+import { getNotFoundPage } from "./get-not-found-page";
 import { getPageMarkdownLink } from "./get-page-markdown-link";
 
 export type Assets = {
   fetch: (input: Request | string) => Promise<Response>;
 };
 
-/** Serves the prerendered site, negotiating Markdown on pages that have it. */
+/**
+ * Serves the prerendered site, negotiating Markdown on pages that have it, and
+ * answers an unknown path with the nearest not-found page, or qino's Markdown
+ * 404 when the request wants Markdown.
+ */
 export async function handleRequest(request: Request, assets: Assets) {
   const url = new URL(request.url);
   // A Markdown URL's trailing-slash form redirects to it, as a page's does.
@@ -32,8 +38,26 @@ export async function handleRequest(request: Request, assets: Assets) {
       : ((await negotiateMarkdown(request, async () => null)) ?? file);
   } else {
     answer = await assets.fetch(request);
-    if (answer.status == 404 && wantsMarkdown) {
+    // A not-found page's own URL is a miss too, so it never answers 200.
+    const missed = answer.status == 404 || notFoundPages.includes(url.pathname);
+    if (missed && wantsMarkdown) {
       answer = (await negotiateMarkdown(request, async () => null)) ?? answer;
+    } else if (missed) {
+      // The nearest not-found page, with the 404 it stands for. It's fetched
+      // without the request's conditional headers, and its validators are
+      // dropped, so a 404 never turns into a 304.
+      const notFoundUrl = new URL(getNotFoundPage(url.pathname), url);
+      const notFound = await assets.fetch(
+        new Request(notFoundUrl, { method: request.method }),
+      );
+      if (notFound.ok) {
+        answer = new Response(notFound.body, {
+          status: 404,
+          headers: notFound.headers,
+        });
+        answer.headers.delete("ETag");
+        answer.headers.delete("Last-Modified");
+      }
     }
   }
   // A page's answer, and a 404, depend on Accept. Other files don't.

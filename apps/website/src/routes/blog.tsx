@@ -3,9 +3,11 @@ import { createFileRoute, Outlet, useMatch } from "@tanstack/react-router";
 import { SiteFooter } from "../components/marketing/site-footer";
 import { SiteHeader } from "../components/marketing/site-header";
 import { SkipLink } from "../components/marketing/skip-link";
+import { getPostSlugs } from "../server/get-post-slugs";
 import type { SiteBreadcrumb } from "../types/site-breadcrumb";
 
 export const Route = createFileRoute("/blog")({
+  loader: () => getPostSlugs(),
   component: BlogLayout,
 });
 
