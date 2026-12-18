@@ -99,6 +99,8 @@ Against a server, from the repository root:
 ```sh
 apps/website/scripts/dev-server.sh start 3000                               # background dev server; `stop` ends it
 apps/website/scripts/probe-page-markdown.sh --dev http://localhost:3000    # against that dev server
+apps/website/scripts/dev-server.sh preview                                  # after a build: the Worker on :8787; `stop 8787` ends it
+apps/website/scripts/probe-page-markdown.sh http://localhost:8787          # against the Worker, as on a deploy
 apps/website/scripts/preview-url.sh                                         # waits for HEAD's Vercel preview, prints its URL
 apps/website/scripts/probe-page-markdown.sh <preview-url>                  # against a deploy
 node apps/website/scripts/scan-agent-readiness.mjs <preview-url> /docs/guide/cli   # the three scanners' content checks
