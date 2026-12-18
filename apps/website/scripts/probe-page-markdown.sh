@@ -80,10 +80,10 @@ expect_link() {
 # The site's URL, `siteUrl`, which canonical URLs use on every deploy.
 site=https://www.qino.works
 
-# expect_body <path> <starts|contains> <text>: a 200 whose body opens with,
-# or holds, the text.
+# expect_body <path> <starts|contains> <text> [status]: an answer with the
+# status, 200 by default, whose body opens with, or holds, the text.
 expect_body() {
-  local path=$1 how=$2 text=$3
+  local path=$1 how=$2 text=$3 status=${4:-200}
   local got code body
   got=$(curl -sL -w '\n%{http_code}' "$base$path")
   code=${got##*$'\n'}
@@ -94,7 +94,7 @@ expect_body() {
     contains) [[ $body == *"$text"* ]] && ok=1 ;;
     *) echo "unknown match: $how" >&2; exit 2 ;;
   esac
-  [ "$code" = 200 ] || ok=0
+  [ "$code" = "$status" ] || ok=0
   local line="GET $path $how ${text%%$'\n'*}"
   if [ $ok = 1 ]; then
     echo "ok   $line"
@@ -209,5 +209,12 @@ done
 for path in /docs/nope.md /blog/nope.md /blog/a/b.md /nope.md; do
   probe 404 markdown GET "$path"
 done
+# The HTML 404 is the nearest not-found page: the docs', the blog's, or the
+# site's.
+expect_body /docs/nope contains "This documentation page does not exist." 404
+expect_body /docs/a/b/nope contains "This documentation page does not exist." 404
+expect_body /blog/nope contains "This blog post does not exist." 404
+expect_body /nope contains "This page does not exist." 404
+expect_body /a/b/nope contains "This page does not exist." 404
 
 exit $failed

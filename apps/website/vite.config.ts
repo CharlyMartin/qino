@@ -8,9 +8,12 @@ import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
+import { notFoundPages } from "./src/lib/not-found-pages.ts";
 import { site } from "./src/lib/site.ts";
 import { vercelMarkdownRoutes } from "./src/lib/vercel-markdown-routes.ts";
 import { loadMarkdownPrerenderPages } from "./src/server/load-markdown-prerender-pages.ts";
+
+const notFoundRoutes = notFoundPages.map((page) => `${page}.html`);
 
 export default defineConfig(async ({ command, mode }) => ({
   server: { port: 3000 },
@@ -61,7 +64,20 @@ export default defineConfig(async ({ command, mode }) => ({
         preset: process.env.VERCEL ? "vercel" : "node-server",
         // Nitro places them ahead of Vercel's filesystem handler.
         vercel: { config: { version: 3, routes: vercelMarkdownRoutes } },
+        // The not-found pages, written to `404.html` files the Worker serves.
+        // Start's prerenderer throws on a 404, so Nitro's writes them.
+        prerender: { routes: notFoundRoutes },
         modules: [
+          (nitro) => {
+            // A not-found page answers 404 by design: keep it rather than fail.
+            nitro.hooks.hook("prerender:generate", (route) => {
+              if (
+                notFoundRoutes.includes(route.route) &&
+                route.error?.status == 404
+              )
+                route.error = undefined;
+            });
+          },
           (nitro) => {
             // qino needs the content files in the deployed server's working directory.
             nitro.hooks.hook("compiled", () =>
