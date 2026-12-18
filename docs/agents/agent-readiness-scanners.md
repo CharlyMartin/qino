@@ -18,7 +18,7 @@ The content checks are `linkHeaders` (under `discoverability`) and `markdownNego
 
 ## is-agentic.com
 
-The CLI scans a domain only when it has no completed report yet, and otherwise returns that report. So scan a deployment's own URL, `<deployment id>-qino-website.<subdomain>.workers.dev`, which Cloudflare's comment on the PR links under **Deployment**, rather than the branch's preview URL, which earlier scans already cover. The report is fresh when its `scanned_at` is later than the deployment:
+The CLI scans a domain only when it has no completed report yet, and otherwise returns that report. So scan a deployment's own URL, `<deployment id>-qino-website.<subdomain>.workers.dev`, rather than the branch's preview URL, which earlier scans already cover. `preview-url.sh` prints the deployment's URL once the commit is its PR's latest, and Cloudflare's comment on the PR links it under **Deployment**. The report is fresh when its `scanned_at` is later than the deployment:
 
 ```sh
 npx is-agentic <domain> --json
