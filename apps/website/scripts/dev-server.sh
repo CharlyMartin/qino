@@ -18,6 +18,14 @@ wait_seconds=60
 
 case $action in
   start | preview)
+    server=(node_modules/.bin/vite dev --port "$port" --strictPort)
+    if [ "$action" = preview ]; then
+      if [ ! -d .output/public ]; then
+        echo "no build to serve: run \`pnpm turbo run build --filter=website\` first" >&2
+        exit 1
+      fi
+      server=(node_modules/.bin/wrangler dev --port "$port")
+    fi
     if [ -f "$pid_file" ] && kill -0 "$(cat "$pid_file")" 2>/dev/null; then
       echo "already running: http://localhost:$port (log: apps/website/$log)"
       exit 0
@@ -27,23 +35,16 @@ case $action in
       echo "port $port is taken by another server" >&2
       exit 1
     fi
-    server=(node_modules/.bin/vite dev --port "$port" --strictPort)
-    if [ "$action" = preview ]; then
-      if [ ! -d .output/public ]; then
-        echo "no build to serve: run \`pnpm turbo run build --filter=website\` first" >&2
-        exit 1
-      fi
-      server=(node_modules/.bin/wrangler dev --port "$port")
-    fi
     mkdir -p .dev-server
-    # The shim execs node, so the pid is the server's own.
+    # Vite's shim execs node, so the pid is the server's own. Wrangler's runs
+    # its CLI as a child, and stops it, and workerd, on SIGTERM.
     nohup "${server[@]}" >"$log" 2>&1 &
     pid=$!
     echo $pid >"$pid_file"
     for _ in $(seq 1 $wait_seconds); do
       if ! kill -0 $pid 2>/dev/null; then
         rm "$pid_file"
-        echo "the dev server exited: see apps/website/$log" >&2
+        echo "the server exited: see apps/website/$log" >&2
         exit 1
       fi
       if curl -s -o /dev/null "http://localhost:$port/"; then
