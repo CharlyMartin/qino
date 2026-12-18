@@ -4,6 +4,9 @@
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-08",
   "observability": { "enabled": true },
+  // Workers Builds runs `wrangler preview` on every branch but main, which
+  // needs this block. Previews share the settings below.
+  "previews": {},
   "assets": {
     // The build's prerendered pages, Markdown URLs and assets.
     "directory": ".output/public",
