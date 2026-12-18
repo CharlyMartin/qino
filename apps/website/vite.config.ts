@@ -50,16 +50,13 @@ export default defineConfig(async ({ command, mode }) => ({
             : undefined,
       },
       sitemap: { enabled: true, host: site.url },
-      // A route's not-found component ships in its main chunk, not a lazy one:
-      // a prerendered not-found page would otherwise suspend while hydrating
-      // when its chunk loads late, and no longer match the HTML.
+      // The router plugin's default, except that a route's not-found component
+      // ships in its main chunk: as a lazy chunk, it isn't loaded when a
+      // prerendered not-found page hydrates, which then suspends and no longer
+      // matches the HTML (React #418).
       router: {
         codeSplittingOptions: {
-          defaultBehavior: [
-            ["component"],
-            ["pendingComponent"],
-            ["errorComponent"],
-          ],
+          defaultBehavior: [["component"], ["errorComponent"]],
         },
       },
     }),

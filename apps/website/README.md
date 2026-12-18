@@ -79,9 +79,10 @@ SEO and LLM endpoints:
 - `src/start.ts`'s request middlewares make HTML the fallback for an `Accept`
   that names neither HTML nor `*/*`, which TanStack Start would answer with
   406, and turn a 404 into qino's Markdown 404 when the request wants Markdown.
-  They run in `vite dev`; the `tanstack-start` docs recipe quotes them.
+  They run in `vite dev` and during prerendering; the `tanstack-start` docs
+  recipe quotes them.
 - `src/recipes/nitro-on-vercel/` holds the tested source the `nitro-on-vercel`
-  docs recipe quotes. The site ran it until it moved to Cloudflare.
+  docs recipe quotes.
 - `public/og.png` (1200×630), `public/favicon.svg` and `public/apple-touch-icon.png`
   are referenced from the root route. `apple-touch-icon.png` (270×270) is also
   the Organization's logo, so Google needs it at 112×112 or more.
